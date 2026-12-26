@@ -63,7 +63,7 @@ npm install
 npm run dev
 ```
 
-Run everything CI runs:
+Run the checks CI runs on every PR (CI also runs `npm run build` and reports coverage):
 
 ```bash
 npm run check
@@ -75,8 +75,9 @@ npm run check
 |---|---|
 | `npm run dev` | Start dev server |
 | `npm run build` | Production build, then static card pages + sitemap (`scripts/prerender.ts`) |
-| `npm run check` | Typecheck + lint + data validation + tests |
-| `npm test` | Unit tests (reward maths, net value, taxonomy, shipped data) |
+| `npm run check` | Typecheck (app + `scripts/`) + lint + data validation + tests |
+| `npm test` | Unit and component tests (reward maths, net value, taxonomy, shipped data, card list) |
+| `npm run test:coverage` | Tests with a v8 coverage report in `coverage/` |
 | `npm run validate:cards` | Fail on invalid card data; warn on stale or capless entries |
 | `npm run normalize:cards` | Canonicalise categories, fix unknown-vs-zero fees |
 | `npm run discover:cards` | Find cards we don't have yet from bank card indexes |

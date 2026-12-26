@@ -27,3 +27,6 @@ dist-ssr
 
 # Local review output from scripts/import-open-data.ts
 reports/
+
+# vitest --coverage output
+coverage
