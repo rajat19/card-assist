@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CreditCard } from '@/types/creditcard';
 import { Card } from '@/components/ui/card';
-import { ExternalLink, Sparkles, Scale } from 'lucide-react';
+import { ExternalLink, Sparkles, Scale, Trophy } from 'lucide-react';
 import { getBankColor } from '@/data/bankIcons';
 import { useCompare } from '@/contexts/CompareContext';
 import BenefitPill from '@/components/BenefitPill';
@@ -14,6 +14,7 @@ import { formatFee, formatInrShort } from '@/lib/fees';
 import { baseRate, headlineRate, isSpendReturn, ratedBenefits, formatRatePct } from '@/lib/rewardValue';
 import { scoreCard } from '@/lib/cardScore';
 import { formatSignedInr, type NetValueEstimate } from '@/lib/netValue';
+import type { BestFor } from '@/lib/bestFor';
 
 interface CreditCardItemProps {
   card: CreditCard;
@@ -21,6 +22,8 @@ interface CreditCardItemProps {
   aiReason?: string;
   /** Present when the visitor has entered a spend profile. */
   netValue?: NetValueEstimate;
+  /** Strongest top-3 category placement across the catalogue, if any. */
+  bestFor?: BestFor;
 }
 
 /** Category benefits shown on the grid card; the rest live in the details sheet. */
@@ -34,7 +37,7 @@ const Stat = ({ label, value, sub }: { label: string; value: string; sub?: strin
   </div>
 );
 
-const CreditCardItem = ({ card, rank, aiReason, netValue }: CreditCardItemProps) => {
+const CreditCardItem = ({ card, rank, aiReason, netValue, bestFor }: CreditCardItemProps) => {
   const [sheetOpen, setSheetOpen] = useState(false);
   const { toggleCardToCompare, isComparing, canAddMore } = useCompare();
   const bankColor = getBankColor(card.bankName);
@@ -87,6 +90,16 @@ const CreditCardItem = ({ card, rank, aiReason, netValue }: CreditCardItemProps)
             <p className="text-xs text-muted-foreground">
               {card.bankName} · <span className="capitalize">{card.cardType}</span>
             </p>
+            {bestFor && (
+              <span
+                className="mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium
+                           bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-300"
+                title={`#${bestFor.rank} of all cards for ${bestFor.category} (${formatRatePct(bestFor.ratePct)})`}
+              >
+                <Trophy className="h-3 w-3" aria-hidden />
+                Best for {bestFor.category}
+              </span>
+            )}
           </div>
           <ScoreBadge score={score} />
         </div>

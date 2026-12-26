@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import SearchCards, { AiSearchResult } from '@/components/SearchCards';
 import CreditCardItem from '@/components/CreditCardItem';
 import CardFiltersPanel, { CardFilters } from '@/components/CardFilters';
+import QuickFilterBar from '@/components/QuickFilterBar';
 import SpendProfilePanel from '@/components/SpendProfilePanel';
 import heroImage from '@/assets/hero-credit-cards.jpg';
-import { CREDIT_CARDS, PENDING_CARD_COUNT } from '@/data/creditCards';
 import { Filter, TrendingUp, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import {
   Select,
@@ -21,6 +22,8 @@ import { estimateNetValue, hasSpend, type NetValueEstimate } from '@/lib/netValu
 import { headlineRate } from '@/lib/rewardValue';
 import { scoreCard } from '@/lib/cardScore';
 import { feeAmount, feeCeilings } from '@/lib/fees';
+import { bestForByCard } from '@/lib/bestFor';
+import { defaultFilters, matchesQuickFilters, type QuickFilterKey } from '@/lib/quickFilters';
 import type { CreditCard } from '@/types/creditcard';
 
 const SORT_OPTIONS = [
@@ -33,8 +36,9 @@ const SORT_OPTIONS = [
 
 type SortKey = typeof SORT_OPTIONS[number]['value'] | 'relevance';
 
-const Index = () => {
-  const cards = CREDIT_CARDS;
+const PAGE_SIZE = 24;
+
+const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCount: number }) => {
 
   // AI search state
   const [aiResult, setAiResult] = useState<AiSearchResult | null>(null);
@@ -45,16 +49,12 @@ const Index = () => {
   const profileActive = hasSpend(profile);
 
   // Filter state — fee ranges start at the catalogue's real ceilings.
-  const [filters, setFilters] = useState<CardFilters>(() => {
-    const ceilings = feeCeilings(cards);
-    return {
-      banks: [],
-      cardTypes: [],
-      joiningFeeRange: [0, ceilings.joining],
-      annualFeeRange: [0, ceilings.annual],
-      benefitCategories: [],
-    };
-  });
+  const ceilings = useMemo(() => feeCeilings(cards), [cards]);
+  const [filters, setFilters] = useState<CardFilters>(() => defaultFilters(ceilings));
+  const [quick, setQuick] = useState<QuickFilterKey[]>([]);
+
+  // Ranked across the whole catalogue, so a label doesn't shift as filters change.
+  const bestFor = useMemo(() => bestForByCard(cards), [cards]);
 
   // Base list: either AI results or all cards
   const baseCards = aiResult ? aiResult.cards : cards;
@@ -62,6 +62,7 @@ const Index = () => {
   // Apply sidebar filters on top
   const filteredCards = useMemo(() => {
     return baseCards.filter(card => {
+      if (!matchesQuickFilters(card, quick)) return false;
       if (filters.banks.length > 0 && !filters.banks.includes(card.bankName)) return false;
       if (filters.cardTypes.length > 0 && !filters.cardTypes.includes(card.cardType)) return false;
       const joiningFee = feeAmount(card.feesAndCharges.joining);
@@ -74,7 +75,7 @@ const Index = () => {
       }
       return true;
     });
-  }, [baseCards, filters]);
+  }, [baseCards, filters, quick]);
 
   /** Net-value estimate per card, only meaningful once a spend profile exists. */
   const netValueByName = useMemo(() => {
@@ -112,6 +113,12 @@ const Index = () => {
         return list.sort((a, b) => a.name.localeCompare(b.name));
     }
   }, [filteredCards, effectiveSort, netValueByName, profileActive]);
+
+  // Back to the first page whenever filters, search or sort produce a new list.
+  // (Adjusting state during render avoids a frame showing the old page count.)
+  const [page, setPage] = useState({ list: sortedCards, count: PAGE_SIZE });
+  if (page.list !== sortedCards) setPage({ list: sortedCards, count: PAGE_SIZE });
+  const visibleCards = sortedCards.slice(0, page.count);
 
   const handleSearchResults = (result: AiSearchResult) => {
     setAiResult(result);
@@ -152,10 +159,7 @@ const Index = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-
-      <main className="container mx-auto px-4 py-6">
+    <>
         {/* Compact Hero Banner */}
         <div className="mb-6 relative">
           <div className="relative overflow-hidden rounded-2xl bg-gradient-financial">
@@ -208,20 +212,32 @@ const Index = () => {
           </div>
         )}
 
-        {/* Header + sort + filter toggle */}
-        <div className="flex items-start justify-between gap-3 mb-6 flex-wrap">
-          <div>
+        {/* Header */}
+        <div className="mb-3">
             <h2 className="text-xl font-bold text-foreground">
               {aiResult ? `${sortedCards.length} Result${sortedCards.length !== 1 ? 's' : ''}` : 'All Credit Cards'}
             </h2>
             <p className="text-sm text-muted-foreground">
               {aiResult
-                ? `${aiResult.isAiPowered ? 'AI-ranked' : 'Keyword search'} results${filters.banks.length || filters.cardTypes.length ? ', filtered' : ''}`
+                ? `${aiResult.isAiPowered ? 'AI-ranked' : 'Keyword search'} results${filters.banks.length || filters.cardTypes.length || quick.length ? ', filtered' : ''}`
                 : sortedCards.length === cards.length
                   ? `Browse all ${cards.length} available credit cards`
                   : `Showing ${sortedCards.length} of ${cards.length} credit cards`
               }
             </p>
+        </div>
+
+        {/* Quick filters + sort + mobile filter toggle */}
+        <div className="flex items-start justify-between gap-3 mb-6 flex-wrap">
+          {/* Below the sort control on phones, beside it from sm up. */}
+          <div className="order-last w-full sm:order-none sm:w-auto sm:flex-1 min-w-0">
+            <QuickFilterBar
+              quick={quick}
+              onQuickChange={setQuick}
+              filters={filters}
+              onFiltersChange={setFilters}
+              ceilings={ceilings}
+            />
           </div>
 
           <div className="flex items-center gap-2">
@@ -281,17 +297,33 @@ const Index = () => {
           {/* Card grid */}
           <div className="flex-1 min-w-0">
             {sortedCards.length > 0 ? (
-              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {sortedCards.map((card: CreditCard, index: number) => (
-                  <CreditCardItem
-                    key={card.name}
-                    card={card}
-                    rank={aiResult?.isAiPowered && effectiveSort === 'relevance' ? index + 1 : undefined}
-                    aiReason={aiResult?.aiReasonByName[card.name]}
-                    netValue={netValueByName.get(card.name)}
-                  />
-                ))}
-              </div>
+              <>
+                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                  {visibleCards.map((card: CreditCard, index: number) => (
+                    <CreditCardItem
+                      key={card.name}
+                      card={card}
+                      rank={aiResult?.isAiPowered && effectiveSort === 'relevance' ? index + 1 : undefined}
+                      aiReason={aiResult?.aiReasonByName[card.name]}
+                      netValue={netValueByName.get(card.name)}
+                      bestFor={bestFor.get(card.name)}
+                    />
+                  ))}
+                </div>
+                {sortedCards.length > visibleCards.length && (
+                  <div className="mt-8 flex flex-col items-center gap-2">
+                    <Button
+                      variant="outline"
+                      onClick={() => setPage(p => ({ ...p, count: p.count + PAGE_SIZE }))}
+                    >
+                      Show more
+                    </Button>
+                    <p className="text-xs text-muted-foreground">
+                      Showing {visibleCards.length} of {sortedCards.length}
+                    </p>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="text-center py-16">
                 <p className="text-xl font-semibold text-muted-foreground mb-2">No cards match your criteria</p>
@@ -299,14 +331,50 @@ const Index = () => {
               </div>
             )}
 
-            {PENDING_CARD_COUNT > 0 && (
+            {pendingCount > 0 && (
               <p className="mt-8 text-xs text-muted-foreground/80 text-center">
-                {PENDING_CARD_COUNT} more cards have been discovered from bank sites and are awaiting
+                {pendingCount} more cards have been discovered from bank sites and are awaiting
                 verified data — they're hidden until their rates and fees are confirmed.
               </p>
             )}
           </div>
         </div>
+    </>
+  );
+};
+
+// The card JSON is most of the app's weight, so it loads in its own chunk.
+const LazyCardBrowser = lazy(() =>
+  import('@/data/creditCards').then(({ CREDIT_CARDS, PENDING_CARD_COUNT }) => ({
+    default: () => <CardBrowser cards={CREDIT_CARDS} pendingCount={PENDING_CARD_COUNT} />,
+  })),
+);
+
+const BrowserSkeleton = () => (
+  <div aria-busy="true" aria-label="Loading cards">
+    <Skeleton className="mb-6 h-32 md:h-36 rounded-2xl" />
+    <Skeleton className="mb-3 h-7 w-48" />
+    <Skeleton className="mb-6 h-7 w-full max-w-xl" />
+    <div className="flex gap-8">
+      <Skeleton className="hidden lg:block w-72 shrink-0 h-[480px] rounded-xl" />
+      <div className="flex-1 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <Skeleton key={i} className="h-64 rounded-xl" />
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const Index = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+
+      <main className="container mx-auto px-4 py-6">
+        <Suspense fallback={<BrowserSkeleton />}>
+          <LazyCardBrowser />
+        </Suspense>
       </main>
 
       <footer className="px-4 py-6 text-center text-xs text-muted-foreground/80">
