@@ -69,9 +69,9 @@ interface Discovered {
 const stripTags = (html: string) =>
     html
         .replace(/<[^>]*>/g, ' ')
-        .replace(/&amp;/g, '&')
         .replace(/&nbsp;/g, ' ')
         .replace(/&#\d+;/g, ' ')
+        .replace(/&amp;/g, '&')
         .replace(/\s+/g, ' ')
         .trim();
 
