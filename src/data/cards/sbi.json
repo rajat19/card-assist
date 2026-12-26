@@ -3,6 +3,11 @@
     "name": "SBI SimplyCLICK Credit Card",
     "bankName": "SBI Bank",
     "cardType": "entry",
+    "networks": [
+      "Visa",
+      "Mastercard",
+      "American Express"
+    ],
     "description": "Ideal for online shopping with accelerated reward points",
     "benefits": [
       {
@@ -45,10 +50,3164 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver (caps apply)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
       }
     },
     "link": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplyclick-sbi-card.page",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/sbi/sbi-simplyclick.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Krisflyer SBI Card Apex",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "miles",
+        "value": 4,
+        "description": "Effective 4% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 9999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 9999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards/travel/krisflyer-sbi-card-apex.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-krisflyer-apex",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 9999,
+        "joining": 9999,
+        "forex": 3.5,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card Miles Elite",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "miles",
+        "value": 3,
+        "description": "Effective 1.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 1.99,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1500000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 6,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards/travel/sbi-card-miles-elite.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-miles-elite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 4999,
+        "joining": 4999,
+        "forex": 1.99,
+        "annualFeeWaiver.minAnnualSpendInr": 1500000,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "BPCL SBI Card OCTANE",
+    "bankName": "SBI Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "1 point per Rs 100 on other retail spend"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "10 points per Rs 100 on dining, groceries, department stores and movies (10X)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 10,
+        "description": "10 points per Rs 100 on dining, groceries, department stores and movies (10X)"
+      },
+      {
+        "category": "Entertainment",
+        "type": "reward_points",
+        "value": 10,
+        "description": "10 points per Rs 100 on dining, groceries, department stores and movies (10X)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards/travel/bpcl-sbi-card-octane.page",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/sbi/sbi-bpcl-octane.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-bpcl-octane",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "CASHBACK SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "1% cashback on offline (point-of-sale) spend"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/sbi/sbi-cashback.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-cashback",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 999,
+        "joining": 999,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card ELITE",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa",
+      "Mastercard",
+      "American Express"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "2 points per Rs 100 on all other spend"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "10 points per Rs 100 on dining, department stores and groceries (5X)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 10,
+        "description": "10 points per Rs 100 on dining, department stores and groceries (5X)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 1.99,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 6,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-elite.page",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/sbi/sbi-elite.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-elite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 4999,
+        "joining": 4999,
+        "forex": 1.99,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Eternal SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Mastercard",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "1% cashback on other eligible spend",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards/eternal-sbi-card.html",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/sbi/sbi-eternal.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-eternal",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Flipkart SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa",
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "1% cashback on other eligible spend",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Myntra",
+        "type": "cashback",
+        "value": 7.5,
+        "description": "7.5% cashback on Myntra",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 350000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards/rewards/flipkart-sbi-card.page",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/sbi/sbi-flipkart.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-flipkart",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 350000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Apollo SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-apollo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Apollo SBI Card SELECT",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-apollo-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card AURUM",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 9999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 9999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 1.99,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-aurum",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 9999,
+        "joining": 9999,
+        "forex": 1.99,
+        "annualFeeWaiver.minAnnualSpendInr": 1200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "BPCL SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-bpcl",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Doctor's SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-doctors",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Doctor's SBI Card (in Association with IMA)",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-doctors-ima",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Google Pay Flex SBI Credit Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.4,
+        "description": "Effective 0.4% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-google-pay-flex",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndiGo SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 0.42% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "miles",
+        "value": 2,
+        "description": "Effective 0.84% of spend, points valued at ₹0.42 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-indigo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndiGo SBI Card ELITE",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 2,
+        "description": "Effective 0.84% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "miles",
+        "value": 3,
+        "description": "Effective 1.26% of spend, points valued at ₹0.42 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹1,00,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-indigo-elite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 4999,
+        "joining": 4999,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IRCTC SBI Platinum Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.8,
+        "description": "Effective 0.8% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-irctc-platinum",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IRCTC SBI Card Premier",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.8,
+        "description": "Effective 0.8% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 2.4,
+        "description": "Effective 2.4% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2.4,
+        "description": "Effective 2.4% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-irctc-premier",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "KrisFlyer SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "miles",
+        "value": 2.5,
+        "description": "Effective 2.5% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-krisflyer",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Landmark Rewards SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-landmark",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Landmark Rewards SBI Card PRIME",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-landmark-prime",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Landmark Rewards SBI Card SELECT",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-landmark-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card MILES",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.25% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 600000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-miles",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3,
+        "annualFeeWaiver.minAnnualSpendInr": 600000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card MILES PRIME",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "miles",
+        "value": 2,
+        "description": "Effective 1% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 2.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-miles-prime",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-paytm",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm SBI Card SELECT",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-paytm-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "PhonePe SBI Card PURPLE",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 1000
+      },
+      {
+        "category": "Online Shopping",
+        "type": "cashback",
+        "value": 2,
+        "description": "Effective 2% of spend (CardAdvisor)",
+        "capPerMonthInr": 750
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-phonepe-purple",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "PhonePe SBI Card SELECT BLACK",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 5% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-phonepe-select-black",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card PRIME",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-prime",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card PULSE",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-pulse",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Reliance SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-reliance",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Reliance SBI Card PRIME",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-reliance-prime",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Shaurya SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-shaurya",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 250,
+        "joining": 250,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Shaurya Select SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-shaurya-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 1499,
+        "joining": 0,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI SimplySAVE Credit Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 6.68,
+        "description": "Effective 1.67% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 6.68,
+        "description": "Effective 1.67% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-simply-save",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Tata Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-tata",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Tata Neu Infinity SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 2000
+      },
+      {
+        "category": "Insurance",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 2000
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 2000
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 1.99,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹75,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-tata-neu-infinity",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 1.99,
+        "annualFeeWaiver.minAnnualSpendInr": 300000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Tata Neu Plus SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 1000
+      },
+      {
+        "category": "Insurance",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 2000
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 2000
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (unspecified)"
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-tata-neu-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Tata Card SELECT",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-tata-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Titan SBI Card",
+    "bankName": "SBI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 6,
+        "description": "Effective 1.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-titan",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "SBI Card Unnati",
+    "bankName": "SBI Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.sbicard.com/en/personal/credit-cards.page",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/sbi-unnati",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 0,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   }
 ]

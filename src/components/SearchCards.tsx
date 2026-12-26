@@ -26,8 +26,10 @@ const SearchCards = ({ cards, onSearchResults, onClearSearch, hasActiveSearch }:
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [useAi, setUseAi] = useState(false);
+  const [aiUnavailable, setAiUnavailable] = useState(false);
 
   const handleKeywordSearch = (query: string) => {
+    setAiUnavailable(false);
     const results = searchCards(query, cards);
     onSearchResults({
       cards: results,
@@ -40,7 +42,7 @@ const SearchCards = ({ cards, onSearchResults, onClearSearch, hasActiveSearch }:
   const handleAiSearch = async (query: string) => {
     setLoading(true);
     try {
-      const { results, reasoning } = await aiSuggestCards(query, cards);
+      const { results, reasoning, usedAi } = await aiSuggestCards(query, cards);
       const nameToCard = new Map(cards.map((c) => [c.name, c]));
       const rankedCards = results.map((r) => nameToCard.get(r.name)).filter(Boolean) as CreditCard[];
       const rmap: Record<string, string | undefined> = {};
@@ -61,7 +63,10 @@ const SearchCards = ({ cards, onSearchResults, onClearSearch, hasActiveSearch }:
         displayQuery = label || 'Top Picks';
       }
 
-      onSearchResults({ cards: rankedCards, aiReasonByName: rmap, reasoning, displayQuery, isAiPowered: true });
+      // isAiPowered reflects what actually ran, so the UI can't claim an AI
+      // ranking when the deterministic fallback produced the list.
+      onSearchResults({ cards: rankedCards, aiReasonByName: rmap, reasoning, displayQuery, isAiPowered: usedAi });
+      setAiUnavailable(!usedAi);
     } finally {
       setLoading(false);
     }
@@ -102,7 +107,7 @@ const SearchCards = ({ cards, onSearchResults, onClearSearch, hasActiveSearch }:
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyPress={handleKeyPress}
+                onKeyDown={handleKeyPress}
                 placeholder="Search by merchant, category, or perk..."
                 className="pl-10 h-11"
               />
@@ -184,10 +189,17 @@ const SearchCards = ({ cards, onSearchResults, onClearSearch, hasActiveSearch }:
         </CardContent>
       </Card>
 
+      {aiUnavailable && (
+        <div className="flex items-start gap-2 px-1 text-xs text-amber-600 dark:text-amber-500">
+          <Search className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+          <span>AI ranking was unavailable — showing deterministic rate-based results instead.</span>
+        </div>
+      )}
+
       {/* AI Reasoning Banner */}
       {hasActiveSearch && !loading && (
         <div className="flex items-center gap-2 px-1">
-          {useAi ? (
+          {useAi && !aiUnavailable ? (
             <>
               <TrendingUp className="h-4 w-4 text-financial-blue shrink-0" />
               <span className="text-sm text-muted-foreground">AI-powered results</span>

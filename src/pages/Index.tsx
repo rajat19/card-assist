@@ -1,27 +1,59 @@
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import SearchCards, { AiSearchResult } from '@/components/SearchCards';
 import CreditCardItem from '@/components/CreditCardItem';
 import CardFiltersPanel, { CardFilters } from '@/components/CardFilters';
+import SpendProfilePanel from '@/components/SpendProfilePanel';
 import heroImage from '@/assets/hero-credit-cards.jpg';
-import { CREDIT_CARDS } from '@/data/creditCards';
+import { CREDIT_CARDS, PENDING_CARD_COUNT } from '@/data/creditCards';
 import { Filter, TrendingUp, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { readStoredProfile, useSpendProfile } from '@/hooks/use-spend-profile';
+import { estimateNetValue, hasSpend, type NetValueEstimate } from '@/lib/netValue';
+import { headlineRate } from '@/lib/rewardValue';
+import { scoreCard } from '@/lib/cardScore';
+import { feeAmount, feeCeilings } from '@/lib/fees';
+import type { CreditCard } from '@/types/creditcard';
+
+const SORT_OPTIONS = [
+  { value: 'score', label: 'Best overall (score)' },
+  { value: 'netValue', label: 'Best value for my spending' },
+  { value: 'rate', label: 'Highest reward rate' },
+  { value: 'annualFeeAsc', label: 'Lowest annual fee' },
+  { value: 'name', label: 'Name (A–Z)' },
+] as const;
+
+type SortKey = typeof SORT_OPTIONS[number]['value'] | 'relevance';
 
 const Index = () => {
   const cards = CREDIT_CARDS;
 
   // AI search state
   const [aiResult, setAiResult] = useState<AiSearchResult | null>(null);
+  // A returning visitor with a saved spend profile wants their ranking back.
+  const [sort, setSort] = useState<SortKey>(() => (hasSpend(readStoredProfile()) ? 'netValue' : 'score'));
 
-  // Filter state
-  const [filters, setFilters] = useState<CardFilters>({
-    banks: [],
-    cardTypes: [],
-    joiningFeeRange: [0, 100000],
-    annualFeeRange: [0, 100000],
-    benefitCategories: [],
+  const { profile, setCategory, setProfile, reset } = useSpendProfile();
+  const profileActive = hasSpend(profile);
+
+  // Filter state — fee ranges start at the catalogue's real ceilings.
+  const [filters, setFilters] = useState<CardFilters>(() => {
+    const ceilings = feeCeilings(cards);
+    return {
+      banks: [],
+      cardTypes: [],
+      joiningFeeRange: [0, ceilings.joining],
+      annualFeeRange: [0, ceilings.annual],
+      benefitCategories: [],
+    };
   });
 
   // Base list: either AI results or all cards
@@ -32,9 +64,9 @@ const Index = () => {
     return baseCards.filter(card => {
       if (filters.banks.length > 0 && !filters.banks.includes(card.bankName)) return false;
       if (filters.cardTypes.length > 0 && !filters.cardTypes.includes(card.cardType)) return false;
-      const joiningFee = card.feesAndCharges.joining.value;
+      const joiningFee = feeAmount(card.feesAndCharges.joining);
       if (joiningFee < filters.joiningFeeRange[0] || joiningFee > filters.joiningFeeRange[1]) return false;
-      const annualFee = card.feesAndCharges.annual.value;
+      const annualFee = feeAmount(card.feesAndCharges.annual);
       if (annualFee < filters.annualFeeRange[0] || annualFee > filters.annualFeeRange[1]) return false;
       if (filters.benefitCategories.length > 0) {
         const cardCategories = card.benefits.map(b => b.category);
@@ -44,6 +76,43 @@ const Index = () => {
     });
   }, [baseCards, filters]);
 
+  /** Net-value estimate per card, only meaningful once a spend profile exists. */
+  const netValueByName = useMemo(() => {
+    if (!profileActive) return new Map<string, NetValueEstimate>();
+    return new Map(filteredCards.map(card => [card.name, estimateNetValue(card, profile)]));
+  }, [filteredCards, profile, profileActive]);
+
+  // An AI/keyword search already returns a ranking, so leave it alone unless the
+  // visitor picks a sort explicitly.
+  const effectiveSort: SortKey = aiResult && sort === 'score' ? 'relevance' : sort;
+
+  const sortedCards = useMemo(() => {
+    const list = [...filteredCards];
+    switch (effectiveSort) {
+      case 'relevance':
+        return list;
+      case 'netValue':
+        if (!profileActive) return list.sort((a, b) => a.name.localeCompare(b.name));
+        return list.sort(
+          (a, b) =>
+            (netValueByName.get(b.name)?.netAnnualValueInr ?? 0) -
+            (netValueByName.get(a.name)?.netAnnualValueInr ?? 0),
+        );
+      case 'score': {
+        const scores = new Map(list.map(c => [c.name, scoreCard(c).total]));
+        return list.sort((a, b) => (scores.get(b.name) ?? 0) - (scores.get(a.name) ?? 0) || a.name.localeCompare(b.name));
+      }
+      case 'rate':
+        return list.sort((a, b) => (headlineRate(b)?.ratePct ?? 0) - (headlineRate(a)?.ratePct ?? 0));
+      case 'annualFeeAsc':
+        return list.sort(
+          (a, b) => feeAmount(a.feesAndCharges.annual) - feeAmount(b.feesAndCharges.annual),
+        );
+      default:
+        return list.sort((a, b) => a.name.localeCompare(b.name));
+    }
+  }, [filteredCards, effectiveSort, netValueByName, profileActive]);
+
   const handleSearchResults = (result: AiSearchResult) => {
     setAiResult(result);
   };
@@ -51,6 +120,36 @@ const Index = () => {
   const handleClearSearch = () => {
     setAiResult(null);
   };
+
+  const handleProfileChange = (next: Parameters<typeof setProfile>[0]) => {
+    setProfile(next);
+    // Entering spends is an implicit request to rank by what they're worth.
+    if (hasSpend(next)) setSort('netValue');
+  };
+
+  const sidebar = (
+    <>
+      <SpendProfilePanel
+        profile={profile}
+        onCategoryChange={(category, amount) => {
+          setCategory(category, amount);
+          if (amount > 0) setSort('netValue');
+        }}
+        onProfileChange={handleProfileChange}
+        onReset={() => {
+          reset();
+          setSort('score');
+        }}
+      />
+      <CardFiltersPanel
+        filters={filters}
+        onFiltersChange={setFilters}
+        totalCards={baseCards.length}
+        filteredCount={filteredCards.length}
+        allCards={cards}
+      />
+    </>
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -109,43 +208,60 @@ const Index = () => {
           </div>
         )}
 
-        {/* Header + Filter toggle */}
-        <div className="flex items-center justify-between mb-6">
+        {/* Header + sort + filter toggle */}
+        <div className="flex items-start justify-between gap-3 mb-6 flex-wrap">
           <div>
             <h2 className="text-xl font-bold text-foreground">
-              {aiResult ? `${filteredCards.length} Result${filteredCards.length !== 1 ? 's' : ''}` : 'All Credit Cards'}
+              {aiResult ? `${sortedCards.length} Result${sortedCards.length !== 1 ? 's' : ''}` : 'All Credit Cards'}
             </h2>
             <p className="text-sm text-muted-foreground">
               {aiResult
                 ? `${aiResult.isAiPowered ? 'AI-ranked' : 'Keyword search'} results${filters.banks.length || filters.cardTypes.length ? ', filtered' : ''}`
-                : filteredCards.length === cards.length
+                : sortedCards.length === cards.length
                   ? `Browse all ${cards.length} available credit cards`
-                  : `Showing ${filteredCards.length} of ${cards.length} credit cards`
+                  : `Showing ${sortedCards.length} of ${cards.length} credit cards`
               }
             </p>
           </div>
-          {/* Mobile filter toggle */}
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" className="lg:hidden flex items-center gap-2">
-                <Filter className="h-4 w-4" />
-                Filters
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[85vw] sm:w-[350px] overflow-y-auto p-4 sm:p-6">
-              <SheetHeader className="mb-4 text-left">
-                <SheetTitle>Filters</SheetTitle>
-              </SheetHeader>
-              <CardFiltersPanel
-                filters={filters}
-                onFiltersChange={setFilters}
-                totalCards={baseCards.length}
-                filteredCount={filteredCards.length}
-                allCards={cards}
-              />
-            </SheetContent>
-          </Sheet>
+
+          <div className="flex items-center gap-2">
+            <Select value={effectiveSort} onValueChange={(value) => setSort(value as SortKey)}>
+              <SelectTrigger className="w-[210px] h-9 text-sm" aria-label="Sort cards">
+                <SelectValue placeholder="Sort" />
+              </SelectTrigger>
+              <SelectContent>
+                {aiResult && <SelectItem value="relevance">Search relevance</SelectItem>}
+                {SORT_OPTIONS.map(option => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {/* Mobile filter toggle */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" className="lg:hidden flex items-center gap-2">
+                  <Filter className="h-4 w-4" />
+                  Filters
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[85vw] sm:w-[350px] overflow-y-auto p-4 sm:p-6">
+                <SheetHeader className="mb-4 text-left">
+                  <SheetTitle>Refine</SheetTitle>
+                </SheetHeader>
+                <div className="space-y-4">{sidebar}</div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
+
+        {effectiveSort === 'netValue' && !profileActive && (
+          <p className="mb-4 text-sm text-muted-foreground">
+            Add your monthly spends to rank by estimated net value.
+          </p>
+        )}
 
         {/* Sidebar + Grid */}
         <div className="flex gap-8">
@@ -158,26 +274,21 @@ const Index = () => {
                 onClearSearch={handleClearSearch}
                 hasActiveSearch={!!aiResult}
               />
-              <CardFiltersPanel
-                filters={filters}
-                onFiltersChange={setFilters}
-                totalCards={baseCards.length}
-                filteredCount={filteredCards.length}
-                allCards={cards}
-              />
+              {sidebar}
             </div>
           </aside>
 
           {/* Card grid */}
           <div className="flex-1 min-w-0">
-            {filteredCards.length > 0 ? (
+            {sortedCards.length > 0 ? (
               <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {filteredCards.map((card, index) => (
+                {sortedCards.map((card: CreditCard, index: number) => (
                   <CreditCardItem
                     key={card.name}
                     card={card}
-                    rank={aiResult?.isAiPowered ? index + 1 : undefined}
+                    rank={aiResult?.isAiPowered && effectiveSort === 'relevance' ? index + 1 : undefined}
                     aiReason={aiResult?.aiReasonByName[card.name]}
+                    netValue={netValueByName.get(card.name)}
                   />
                 ))}
               </div>
@@ -187,9 +298,42 @@ const Index = () => {
                 <p className="text-sm text-muted-foreground">Try adjusting your filters or search query</p>
               </div>
             )}
+
+            {PENDING_CARD_COUNT > 0 && (
+              <p className="mt-8 text-xs text-muted-foreground/80 text-center">
+                {PENDING_CARD_COUNT} more cards have been discovered from bank sites and are awaiting
+                verified data — they're hidden until their rates and fees are confirmed.
+              </p>
+            )}
           </div>
         </div>
       </main>
+
+      <footer className="px-4 py-6 text-center text-xs text-muted-foreground/80">
+        Card data partly from{' '}
+        <a className="underline" href="https://cardadvisor.in/data" target="_blank" rel="noopener noreferrer">
+          CardAdvisor
+        </a>{' '}
+        and{' '}
+        <a
+          className="underline"
+          href="https://github.com/technomadindie/india-credit-card-benefits"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          india-credit-card-benefits
+        </a>
+        , licensed{' '}
+        <a
+          className="underline"
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          CC BY 4.0
+        </a>
+        . Bank-published terms take precedence; always confirm on the bank's site.
+      </footer>
     </div>
   );
 };

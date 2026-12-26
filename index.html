@@ -9,13 +9,23 @@
     <meta name="keywords" content="credit card, cashback, rewards, India, HDFC, ICICI, Axis Bank, SBI, comparison" />
 
     <meta property="og:title" content="CardAssist - Smart Credit Card Assistant" />
-    <meta property="og:description" content="Find the perfect credit card for your spending. Compare benefits across Indian credit cards and discover which one gives you the best rewards." />
+    <meta property="og:description" content="Compare Indian credit cards and see what each one is actually worth for your spending, after fees." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://rajat19.github.io/card-assist/" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- GitHub Pages serves 404.html for unknown paths; it stashes the requested
+         URL and this restores it, so deep links work on a client-side router. -->
+    <script>
+      (function () {
+        var redirect = sessionStorage.getItem('card-assist:redirect');
+        if (redirect) {
+          sessionStorage.removeItem('card-assist:redirect');
+          if (redirect !== location.href) history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
   </head>
 
   <body>

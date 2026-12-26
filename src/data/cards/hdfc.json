@@ -3,6 +3,9 @@
     "name": "HDFC Millennia Credit Card",
     "bankName": "HDFC Bank",
     "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
     "description": "Cashback on popular online merchants and everyday spends",
     "benefits": [
       {
@@ -49,16 +52,53 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver (caps apply)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹1,00,000 spend per quarter"
       }
     },
     "link": "https://www.hdfcbank.com/personal/pay/cards/millennia-cards/millennia-cc-new",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-millennia.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-millennia",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Swiggy HDFC Bank Credit Card",
     "bankName": "HDFC Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Mastercard"
+    ],
     "description": "Designed for Swiggy, dining, and popular online spends",
     "benefits": [
       {
@@ -105,16 +145,42 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver (caps apply)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
       }
     },
     "link": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-swiggy.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Tata Neu Infinity HDFC Bank Credit Card",
     "bankName": "HDFC Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa",
+      "RuPay"
+    ],
     "description": "NeuCoins on Tata Neu and partner brands",
     "benefits": [
       {
@@ -156,10 +222,4333 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver (caps apply)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend per quarter"
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
       }
     },
     "link": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-tata-neu-infinity.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 300000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": [
+          "forex"
+        ]
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "ALL Miles Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Bharat Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "Fuel",
+        "type": "cashback",
+        "value": 5,
+        "description": "Fuel, groceries, bill payments and mobile recharges: 5% cashback"
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 5,
+        "description": "Fuel, groceries, bill payments and mobile recharges: 5% cashback"
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 5,
+        "description": "Fuel, groceries, bill payments and mobile recharges: 5% cashback"
+      },
+      {
+        "category": "Telecom",
+        "type": "cashback",
+        "value": 5,
+        "description": "Fuel, groceries, bill payments and mobile recharges: 5% cashback"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/bharat-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-bharat.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Diners Club Black Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Diners Club Black Metal Edition Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "All eligible retail spend: 5 points per ₹150",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Insurance premiums: base rate, capped at 5,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Groceries: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Utility bills: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Telecom: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 800000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-diners-club-black.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 10000,
+        "joining": 10000,
+        "forex": 2,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 800000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Diners Club Miles Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "All eligible spends: 4 Reward Points per Rs 200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-diners-club-miles.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Diners Club Premium Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "All eligible spends: 4 Reward Points per Rs 200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-diners-club-premium.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2500,
+        "joining": 2500,
+        "forex": 2,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Diners Club Privilege Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "All eligible retail spend: 4 points per ₹200",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Insurance premiums: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Groceries: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Utility bills: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Telecom: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹60,000 spend per quarter"
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": "Requires ₹60,000 spend per quarter"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-diners-club-privilege.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Diners Club Rewardz Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "perInr": 200,
+        "description": "All eligible spends: 3 Reward Points per Rs 200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-diners-club-rewardz.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Doctors Regalia Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "All eligible retail spend: 4 points per ₹150",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Insurance premiums: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Groceries: base rate, capped at 1,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Utility bills: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Telecom: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 12,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 6,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-doctors-regalia.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2500,
+        "joining": 2500,
+        "forex": 2,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Doctors Superia Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/doctors-superia-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Flipkart Wholesale HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "All other spends: 1% cashback (ended 30 Nov 2026)"
+      },
+      {
+        "category": "Telecom",
+        "type": "cashback",
+        "value": 5,
+        "description": "Telecom, utility, government and tax payments: 5% cashback, up to ₹250 a month (ended 30 Nov 2026)"
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 5,
+        "description": "Telecom, utility, government and tax payments: 5% cashback, up to ₹250 a month (ended 30 Nov 2026)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/flipkart-wholesale-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-flipkart-wholesale.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 499,
+        "joining": 0,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Freedom Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "perInr": 200,
+        "description": "Other eligible spends: 1 CashPoint per ₹200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-freedom.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-freedom",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank UPI RuPay Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Other eligible spends: 1 CashPoint per ₹100 (worth about 0.25%)",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Groceries, supermarkets and dining: 3 CashPoints per ₹100 (worth about 0.75%)",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Groceries, supermarkets and dining: 3 CashPoints per ₹100 (worth about 0.75%)",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Utility bills: 2 CashPoints per ₹100 (worth about 0.5%)",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 99,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 99,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 25000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-upi-rupay.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-upi-rupay",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 99,
+        "joining": 99,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 25000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Indian Oil HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "perInr": 150,
+        "description": "Other eligible spends: 1 Fuel Point per ₹150",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Groceries: 5% as Fuel Points, capped at 100 a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Utility and telecom bill payments: 5% as Fuel Points, capped at 100 a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Utility and telecom bill payments: 5% as Fuel Points, capped at 100 a month",
+        "minTxnInr": 150
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-indianoil.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Infinia Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "All eligible retail spend: 5 points per ₹150",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Insurance premiums: base rate, capped at 10,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Groceries: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Utility bills: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Telecom: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 12500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 12500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No fee on cash advance (open dataset)"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-infinia.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 12500,
+        "joining": 12500,
+        "forex": 2,
+        "cashWithdrawal": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000,
+        "benefits": 5
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Intermiles Diners Club Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/intermiles-diners-club-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Intermiles Platinum Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/intermiles-platinum-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Intermiles Signature Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/intermiles-signature-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "IRCTC HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Other eligible retail spends: 1 point per ₹100",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-irctc.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-irctc",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Jetprivilege Titanium Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/jetprivilege-titanium-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Lifestyle Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/lifestyle-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Marriott Bonvoy HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 150,
+        "description": "All other eligible spends: 2 Marriott Bonvoy points per ₹150"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Travel, dining and entertainment: 4 points per ₹150"
+      },
+      {
+        "category": "Entertainment",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Travel, dining and entertainment: 4 points per ₹150"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 150,
+        "description": "Grocery stores: base rate on up to ₹1.5 lakh a month"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 150,
+        "description": "Utility bills: base rate, capped at 2,000 points a month"
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 150,
+        "description": "Telecom: base rate, capped at 2,000 points a month"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "international": {
+        "quantity": 12,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-marriott-bonvoy.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-marriott-bonvoy",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 3000,
+        "joining": 3000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Money Back Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "All eligible spends: 2 reward points per ₹200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-moneyback.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "MoneyBack+ Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Other eligible spends: 2 CashPoints per ₹200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-moneyback-plus.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-moneyback-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "PhonePe HDFC Bank Ultimo Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹75,000 spend per quarter"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-phonepe-ultimo.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-phonepe-ultimo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 999,
+        "joining": 999,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "PhonePe HDFC Bank Uno Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-phonepe-uno.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-phonepe-uno",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Pine Labs HDFC Bank Pro Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "All eligible spends: 4 reward points per ₹150"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Groceries: base rate, points capped at 1,000 a month"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 150,
+        "description": "Insurance premiums: base rate, points capped at 2,000 a month"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/pine-labs-pro-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-pine-labs-pro.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "PIXEL Go Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "All other eligible spends: 1% as CashPoints",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-pixel-go.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 250,
+        "joining": 250,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "PIXEL Play Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "All other eligible spends: 1% as CashPoints",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-pixel-play.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Platinum Edge Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Plus Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/platinum-plus-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Regalia Activ Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "All eligible retail spend: 4 points per ₹200",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Insurance premiums: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Groceries: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Utility bills: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 4,
+        "perInr": 200,
+        "description": "Telecom: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "international": {
+        "quantity": 6,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-regalia-activ.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2500,
+        "joining": 2500,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 300000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Regalia Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Regalia First Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Regalia Gold Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "All eligible retail spend: 5 points per ₹200",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Insurance premiums: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Groceries: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Utility bills: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Telecom: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 400000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 12,
+        "precondition": "Requires ₹60,000 spend per quarter"
+      },
+      "international": {
+        "quantity": 6,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-regalia-gold.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-regalia-gold",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2500,
+        "joining": 2500,
+        "forex": 2,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 400000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RuPay Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/personal-banking/credit-cards/hdfc-bank-upi-rupay-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Shoppers Stop Black Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Other eligible spends: 2% as Reward Points",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Groceries: 2% as Reward Points, capped at 1,000 a month",
+        "minTxnInr": 150
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-shoppers-stop-black.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hdfc-shoppers-stop-black",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 4500,
+        "joining": 4500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Shoppers Stop Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Other eligible spends: 1% as Reward Points",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Groceries: 1% as Reward Points, capped at 1,000 a month",
+        "minTxnInr": 150
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 299,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 299,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-shoppers-stop.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 299,
+        "joining": 299,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Solitaire Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "perInr": 200,
+        "description": "All eligible spends: 3 Reward Points per Rs 200",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 4.5,
+        "perInr": 200,
+        "description": "Dining: 50% more Reward Points (4.5 per Rs 200)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-solitaire.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 2,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Superia Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Swiggy BLCK HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Other eligible spends: 1% cashback",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-swiggy-blck.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Swiggy Ornge HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Other eligible spends: 1% cashback",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-swiggy-ornge.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Tata Neu Plus HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Other eligible non-UPI spends: 1% as NeuCoins",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend per quarter"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-tata-neu-plus.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Teachers Platinum Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/teachers-platinum-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Titanium Edge Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Visa Signature Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/visa-signature-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "World Mastercard Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/world-mastercard-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "HDFC Bank BizBlack Metal Edition Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Diners Club"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Eligible spends: 5 Reward Points per ₹150",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Groceries: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Insurance premiums: base rate, capped at 5,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Utility bills paid directly: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 150,
+        "description": "Telecom and cable paid directly: base rate, capped at 2,000 points a month",
+        "minTxnInr": 150
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 750000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-biz-black-metal.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 5,
+        "annual": 10000,
+        "joining": 10000,
+        "forex": 2,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 750000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank BizFirst Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "All other spends including UPI: 1 CashPoint per ₹100",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Utility bills and electronics: 2 CashPoints per ₹100",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/biz-first-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-biz-first.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 500,
+        "joining": 500,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank BizGrow Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa",
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Other eligible spends: 2 CashPoints per ₹200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/biz-grow-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-biz-grow.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank BizPower Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Eligible spends: 5 Reward Points per ₹200",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Groceries: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Insurance premiums: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Utility bills paid directly: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 5,
+        "perInr": 200,
+        "description": "Telecom and cable paid directly: base rate, capped at 2,000 points a month",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 400000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹75,000 spend per quarter"
+      },
+      "international": {
+        "quantity": 6,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-biz-power.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 5,
+        "annual": 2500,
+        "joining": 2500,
+        "forex": 2,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 400000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank GIGA Business Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa",
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Other eligible spends: 2 CashPoints per ₹200",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/giga-business-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-giga-business.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 500,
+        "joining": 500,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank Micro Enterprise Business Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Other eligible spends: 2 CashPoints per ₹200",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Fuel",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Fuel and bill payments: 2X CashPoints (extra 2 per ₹200) once the billing cycle's spend reaches ₹10,000",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Fuel and bill payments: 2X CashPoints (extra 2 per ₹200) once the billing cycle's spend reaches ₹10,000",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Fuel and bill payments: 2X CashPoints (extra 2 per ₹200) once the billing cycle's spend reaches ₹10,000",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Insurance premiums: base rate, capped at 2,000 CashPoints a month",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "Groceries: base rate, capped at 1,000 CashPoints a month",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/micro-enterprise-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-micro-enterprise.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 6,
+        "joining": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 2,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm HDFC Bank Business Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Other eligible spends: 1% as CashPoints"
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 1,
+        "description": "Groceries: 1%, capped at 1,000 CashPoints a month"
+      },
+      {
+        "category": "Insurance",
+        "type": "cashback",
+        "value": 1,
+        "description": "Insurance premiums: 1%, capped at 2,000 CashPoints a month"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/paytm-business-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-paytm-business.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm HDFC Bank Digital Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "All other eligible spends, including Paytm: 1% as CashPoints"
+      },
+      {
+        "category": "Swiggy",
+        "type": "cashback",
+        "value": 2,
+        "description": "Swiggy and Uber: 2% as CashPoints"
+      },
+      {
+        "category": "Uber",
+        "type": "cashback",
+        "value": 2,
+        "description": "Swiggy and Uber: 2% as CashPoints"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 149,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 149,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 25000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/paytm-digital-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-paytm-digital.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 149,
+        "joining": 149,
+        "annualFeeWaiver.minAnnualSpendInr": 25000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm HDFC Bank Mobile Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 0.5,
+        "description": "Other eligible spends: 0.5% as CashPoints"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 149,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 149,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 25000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/paytm-mobile-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-paytm-mobile.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 149,
+        "joining": 149,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 25000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm HDFC Bank Select Business Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Other eligible spends: 1% as CashPoints"
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 1,
+        "description": "Groceries: 1%, capped at 1,000 CashPoints a month"
+      },
+      {
+        "category": "Insurance",
+        "type": "cashback",
+        "value": 1,
+        "description": "Insurance premiums: 1%, capped at 2,000 CashPoints a month"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 12,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/paytm-select-business-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-paytm-select-business.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 500,
+        "joining": 1000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm HDFC Bank Select Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Other eligible spends: 1% as CashPoints"
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 1,
+        "description": "Groceries: 1%, capped at 1,000 CashPoints a month"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/paytm-select-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-paytm-select.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1000,
+        "joining": 1000,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Other eligible spends: 1% as CashPoints"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/paytm-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-paytm.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 500,
+        "joining": 500,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Pine Labs HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 150,
+        "description": "In-store (POS) and other non-online spends: 2 reward points per ₹150"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/pine-labs-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-pine-labs.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 499,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank PIXEL Times Credit Card (Move variant)",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "All eligible spends: 2 Reward Points per Rs 200 (0.25% at Rs 0.25 a point)",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Amazon",
+        "type": "reward_points",
+        "value": 10,
+        "perInr": 200,
+        "description": "E-commerce pack (Amazon, Flipkart): 5X Reward Points if chosen",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Flipkart",
+        "type": "reward_points",
+        "value": 10,
+        "perInr": 200,
+        "description": "E-commerce pack (Amazon, Flipkart): 5X Reward Points if chosen",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-pixel-times-move.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank PIXEL Times Credit Card (Rush variant)",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 200,
+        "description": "All eligible spends: 2 Reward Points per Rs 200 (0.25% at Rs 0.25 a point)",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Amazon",
+        "type": "reward_points",
+        "value": 20,
+        "perInr": 200,
+        "description": "E-commerce pack (Amazon, Flipkart): 10X Reward Points if chosen",
+        "minTxnInr": 200
+      },
+      {
+        "category": "Flipkart",
+        "type": "reward_points",
+        "value": 20,
+        "perInr": 200,
+        "description": "E-commerce pack (Amazon, Flipkart): 10X Reward Points if chosen",
+        "minTxnInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-pixel-times-rush.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Retailio HDFC Bank Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "cobrand",
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "perInr": 150,
+        "description": "In-store and other non-online spends: 2 reward points per ₹150"
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 5,
+        "description": "Utility, telecom, government and tax payments: 5% cashback, up to ₹250 a month"
+      },
+      {
+        "category": "Telecom",
+        "type": "cashback",
+        "value": 5,
+        "description": "Utility, telecom, government and tax payments: 5% cashback, up to ₹250 a month"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/retailio-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-retailio.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 499,
+        "joining": 499,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank UPI RuPay Biz Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Other eligible spends (UPI or card): 1% as CashPoints",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Groceries, supermarkets and dining: 3% as CashPoints",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Groceries, supermarkets and dining: 3% as CashPoints",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Utility bills: 2% as CashPoints",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 99,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 99,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 25000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/business-credit-cards/hdfc-bank-upi-rupay-biz-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-upi-rupay-biz.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 99,
+        "joining": 99,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 25000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "HDFC Bank UPI RuPay Mega Saver Credit Card",
+    "bankName": "HDFC Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Other eligible spends: 1 CashPoint per ₹100 (worth about 0.25%)",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Groceries, supermarkets and dining: 3 CashPoints per ₹100 (worth about 0.75%)",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Groceries, supermarkets and dining: 3 CashPoints per ₹100 (worth about 0.75%)",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Utility bills: 2 CashPoints per ₹100 (worth about 0.5%)",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 99,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 99,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 25000
+      }
+    },
+    "link": "https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-mega-saver-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hdfc/hdfc-upi-rupay-mega-saver.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 99,
+        "joining": 99,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 25000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   }
 ]

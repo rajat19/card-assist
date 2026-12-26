@@ -18,48 +18,23 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, type Browser } from 'playwright';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import {
     GEMINI_MODEL,
-    PAGE_TIMEOUT_MS,
     SCRAPE_DELAY_MS,
     CARDS_DIR,
     BANK_FILES,
     BANK_URL_PATTERNS,
     retryWithBackoff,
 } from './scrape-config.js';
-
-// ── Types ──────────────────────────────────────────────────────────────────────
-
-interface CardJson {
-    name: string;
-    bankName: string;
-    cardType: string;
-    description?: string;
-    benefits: {
-        category: string;
-        type: string;
-        value: number;
-        description?: string;
-    }[];
-    perks?: {
-        category: string;
-        title: string;
-        description?: string;
-    }[];
-    feesAndCharges: {
-        annual: { value: number; type: string; description?: string };
-        joining: { value: number; type: string; description?: string };
-        cashWithdrawal: { value: number; type: string; description?: string };
-        forex: { value: number; type: string; description?: string };
-        fuelTransaction?: { value: number; type: string; description?: string };
-        [key: string]: unknown;
-    };
-    link: string;
-    updatedAt?: string;
-    dataSource?: 'manual' | 'scraped';
-}
+import {
+    CARD_JSON_SHAPE,
+    EXTRACTION_RULES,
+    fetchPageText,
+    schemaIssues,
+    type CardJson,
+} from './extraction-prompt';
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -97,24 +72,6 @@ function sleep(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-// ── Page fetching ──────────────────────────────────────────────────────────────
-
-async function fetchPageText(url: string): Promise<string> {
-    const browser = await chromium.launch({ headless: true });
-    try {
-        const page = await browser.newPage();
-        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: PAGE_TIMEOUT_MS });
-        await page.waitForTimeout(3000);
-        const text = await page.evaluate(() => {
-            document.querySelectorAll('script, style, noscript, svg, iframe').forEach((el) => el.remove());
-            return document.body?.innerText ?? '';
-        });
-        return text.slice(0, 15_000);
-    } finally {
-        await browser.close();
-    }
-}
-
 // ── AI extraction ──────────────────────────────────────────────────────────────
 
 interface PageData {
@@ -127,58 +84,15 @@ function buildBatchPrompt(pages: PageData[]): string {
     return `You are a credit card data extraction assistant.
 
 Given the text contents of multiple bank credit card pages, extract the card details for each page.
-Return a valid JSON **array** of objects, where each object has the exact structure below.
+Return a valid JSON **array** of objects, one per page, where each object has the exact structure below.
 
 REQUIRED JSON structure for each card:
 [
-  {
-    "name": "Full Official Card Name",
-    "bankName": "Bank Name from the metadata provided below",
-    "cardType": "premium" | "regular" | "entry" | "cobrand",
-    "description": "One-line summary of the card's value proposition",
-    "benefits": [
-      {
-        "category": "Category (e.g. Shopping, Dining, Amazon, Swiggy, Travel, Fuel, Groceries, Online Shopping, Entertainment, Utilities, General)",
-        "type": "cashback" | "reward_points" | "miles" | "discount" | "waiver" | "rebate" | "reimbursement" | "voucher" | "fixed",
-        "value": <number: percentage value or multiplier>,
-        "description": "Optional detail about the benefit"
-      }
-    ],
-    "perks": [
-      {
-        "category": "Category (e.g. Travel, Entertainment, Insurance, Dining, Lifestyle, General)",
-        "title": "Short title (e.g. Priority Pass Lounge Access, BookMyShow BOGO)",
-        "description": "Full description of the perk"
-      }
-    ],
-    "feesAndCharges": {
-      "annual": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "joining": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "cashWithdrawal": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "forex": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "fuelTransaction": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" }
-    },
-    "link": "URL from the metadata provided below"
-  }
+  ${CARD_JSON_SHAPE}
 ]
 
-RULES:
-- Return ONLY a valid JSON array of objects, no markdown fences, no extra text. The response must start with '[' and end with ']'.
-- cardType: use "cobrand" for co-branded cards (e.g., Amazon Pay ICICI, Flipkart Axis).
-  Use "premium" for high-fee cards (annual > ₹2000). Use "entry" for secured/basic cards.
-  Use "regular" for everything else.
-- For fees, value should be the numeric amount (e.g., 500 for ₹500 annual fee).
-- If a value cannot be determined from the page, use 0 for fees and 1 for general reward rate.
-- BENEFITS vs PERKS — this is critical:
-  - "benefits" = EARNING RATES only. Things with a percentage or multiplier: cashback %, reward points per ₹100, miles per ₹100, discount %.
-    Examples: "5% cashback on Amazon", "2 RP per ₹100 on dining", "1% fuel surcharge waiver"
-    The "value" field must be the rate/percentage (e.g. 5 for 5%, 2 for 2x).
-    Always include a "General" category for the base reward rate.
-  - "perks" = FEATURES and PRIVILEGES. Things you GET, not rates you EARN:
-    Examples: "Complimentary lounge access", "Priority Pass membership", "₹5000 welcome voucher",
-    "BookMyShow BOGO", "Golf rounds", "Insurance cover", "Concierge service", "Membership (Swiggy One, EazyDiner)"
-    The "title" should be a concise phrase (under 50 chars). Use "description" for the full detail.
-  - If unsure, ask: "Does this have a meaningful percentage/rate?" → benefit. "Is this a feature you receive?" → perk.
+${EXTRACTION_RULES}
+- bankName and link come from the URL/Bank metadata given with each page.
 
 PAGE TEXTS TO EXTRACT:
 ${pages.map((p, i) => `--- PAGE ${i + 1} ---
@@ -211,7 +125,7 @@ async function extractCardsBatch(
             ],
             feesAndCharges: {
                 annual: { value: 500, type: 'fixed' },
-                joining: { value: 0, type: 'fixed' },
+                joining: { value: null, type: 'fixed' },
                 cashWithdrawal: { value: 2.5, type: 'percentage' },
                 forex: { value: 3.5, type: 'percentage' }
             },
@@ -221,7 +135,10 @@ async function extractCardsBatch(
         }));
     }
 
-    const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
+    const model = genAI.getGenerativeModel({
+        model: GEMINI_MODEL,
+        generationConfig: { responseMimeType: 'application/json' },
+    });
     const prompt = buildBatchPrompt(pages);
 
     const result = await retryWithBackoff(
@@ -230,33 +147,36 @@ async function extractCardsBatch(
     );
     const text = result.response.text();
 
-    const jsonMatch = text.match(/\[[\s\S]*\]/);
-    if (!jsonMatch) {
-        console.error('  ✗ Failed to extract JSON array from AI response');
+    let parsed: CardJson[];
+    try {
+        parsed = JSON.parse(text);
+        if (!Array.isArray(parsed)) throw new Error('not an array');
+    } catch {
+        console.error('  ✗ Failed to parse AI JSON response');
         console.error('Response was:', text.substring(0, 500) + '...');
         return [];
     }
 
-    try {
-        const parsed = JSON.parse(jsonMatch[0]) as CardJson[];
-        return parsed.map((card, i) => {
-            // Validate required fields and assign proper meta
-            if (!card.name || !card.benefits || !card.feesAndCharges) {
-                console.error(`  ✗ AI response missing required fields for page ${i + 1}`);
-            }
-            // Ensure bankName and link match what we asked for
-            const reqPage = pages.find(p => p.url === card.link) || pages[i];
-
-            card.link = reqPage.url;
-            card.bankName = reqPage.bankName;
-            card.updatedAt = today;
-            card.dataSource = 'scraped';
-            return card;
-        });
-    } catch {
-        console.error('  ✗ Failed to parse AI JSON response');
-        return [];
-    }
+    // Pair by link; position only when the counts line up, so an extra or
+    // missing item can't hand one page's data to another.
+    const used = new Set<PageData>();
+    const cards: CardJson[] = [];
+    parsed.forEach((card, i) => {
+        const reqPage =
+            pages.find((p) => p.url === card?.link) ??
+            (parsed.length === pages.length ? pages[i] : undefined);
+        if (!reqPage || used.has(reqPage)) {
+            console.error(`  ✗ AI returned a card matching no requested page ("${card?.name}"), dropped`);
+            return;
+        }
+        used.add(reqPage);
+        card.link = reqPage.url;
+        card.bankName = reqPage.bankName;
+        card.updatedAt = today;
+        card.dataSource = 'scraped';
+        cards.push(card);
+    });
+    return cards;
 }
 
 // ── Main ───────────────────────────────────────────────────────────────────────
@@ -290,6 +210,7 @@ async function main() {
 
     // 1. Fetch pages sequentially to avoid overloading domains
     const validPages: PageData[] = [];
+    const browser: Browser = await chromium.launch({ headless: true });
 
     for (const url of urls) {
         console.log(`\n🔗 Checking: ${url}`);
@@ -313,7 +234,7 @@ async function main() {
         console.log(`  🏦 Detected: ${bank.bankName}`);
         console.log('  📄 Fetching page content...');
         try {
-            const pageText = await fetchPageText(url);
+            const pageText = await fetchPageText(browser, url);
             if (pageText.length < 200) {
                 console.error('  ✗ Page text too short — page may require JS or may be blocked');
                 failed++;
@@ -332,6 +253,7 @@ async function main() {
             await sleep(SCRAPE_DELAY_MS);
         }
     }
+    await browser.close();
 
     if (validPages.length === 0) {
         console.log('\n❌ No valid pages to extract info from.');
@@ -352,14 +274,26 @@ async function main() {
             const bank = detectBank(card.link);
             if (!bank) continue;
 
+            const issues = schemaIssues(card);
+            if (issues.length > 0) {
+                console.error(`\n  ✗ ${card.name}: failed card schema, not added: ${issues.join('; ')}`);
+                failed++;
+                continue;
+            }
+
             const existingCards = readBankCards(bank.slug);
+            if (existingCards.some((c) => c.name.toLowerCase() === card.name.toLowerCase())) {
+                console.log(`\n  ⏭ ${card.name} already exists in ${BANK_FILES[bank.slug]}, skipping`);
+                skipped++;
+                continue;
+            }
             existingCards.push(card);
             writeBankCards(bank.slug, existingCards);
 
             console.log(`\n  ✅ Added: ${card.name}`);
             console.log(`     Type: ${card.cardType}`);
             console.log(`     Bank File: ${BANK_FILES[bank.slug]}`);
-            if (card.feesAndCharges?.annual) console.log(`     Annual fee: ₹${card.feesAndCharges.annual.value}`);
+            if (card.feesAndCharges?.annual) console.log(`     Annual fee: ${card.feesAndCharges.annual.value ?? 'not stated'}`);
             if (card.benefits?.length) console.log(`     Benefits: ${card.benefits.map((b) => `${b.category} ${typeof b.value === 'number' ? b.value : 0}%`).join(', ')}`);
             added++;
         }

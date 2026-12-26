@@ -4,9 +4,10 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
-import { getBankIcon } from '@/data/bankIcons';
+import BankLogo from '@/components/BankLogo';
 import { getCategoryIcon } from '@/lib/benefitUtils';
 import { Filter, X, ChevronDown, ChevronUp } from 'lucide-react';
+import { FEE_STEP, feeCeilings } from '@/lib/fees';
 
 export interface CardFilters {
     banks: Bank[];
@@ -16,27 +17,12 @@ export interface CardFilters {
     benefitCategories: string[];
 }
 
-const BANKS = [
-    Bank.AXIS_BANK,
-    Bank.FEDERAL_BANK,
-    Bank.HDFC_BANK,
-    Bank.ICICI_BANK,
-    Bank.IDFC_FIRST_BANK,
-    Bank.INDUSIND_BANK,
-    Bank.RBL_BANK,
-    Bank.SBI_BANK,
-    Bank.YES_BANK,
-];
-
 const CARD_TYPES = [
     { value: CardType.PREMIUM, label: 'Premium' },
     { value: CardType.REGULAR, label: 'Regular' },
     { value: CardType.ENTRY, label: 'Entry' },
     { value: CardType.COBRAND, label: 'Cobrand' },
 ];
-
-const MAX_JOINING_FEE = 100000;
-const MAX_ANNUAL_FEE = 100000;
 
 interface CardFiltersProps {
     filters: CardFilters;
@@ -47,6 +33,20 @@ interface CardFiltersProps {
 }
 
 const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount, allCards }: CardFiltersProps) => {
+    // Only offer banks and fee ranges that exist in the catalogue.
+    const banksWithCards = useMemo(() => {
+        const counts = new Map<Bank, number>();
+        for (const card of allCards) counts.set(card.bankName, (counts.get(card.bankName) ?? 0) + 1);
+        return [...counts.entries()]
+            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+            .map(([bank, count]) => ({ bank, count }));
+    }, [allCards]);
+
+    const { joining: maxJoiningFee, annual: maxAnnualFee } = useMemo(
+        () => feeCeilings(allCards),
+        [allCards],
+    );
+
     const [expandedSections, setExpandedSections] = useState({
         bank: true,
         cardType: true,
@@ -78,8 +78,8 @@ const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount,
         filters.banks.length +
         filters.cardTypes.length +
         filters.benefitCategories.length +
-        (filters.joiningFeeRange[0] > 0 || filters.joiningFeeRange[1] < MAX_JOINING_FEE ? 1 : 0) +
-        (filters.annualFeeRange[0] > 0 || filters.annualFeeRange[1] < MAX_ANNUAL_FEE ? 1 : 0);
+        (filters.joiningFeeRange[0] > 0 || filters.joiningFeeRange[1] < maxJoiningFee ? 1 : 0) +
+        (filters.annualFeeRange[0] > 0 || filters.annualFeeRange[1] < maxAnnualFee ? 1 : 0);
 
     const toggleSection = (section: keyof typeof expandedSections) => {
         setExpandedSections(prev => ({ ...prev, [section]: !prev[section] }));
@@ -110,8 +110,8 @@ const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount,
         onFiltersChange({
             banks: [],
             cardTypes: [],
-            joiningFeeRange: [0, MAX_JOINING_FEE],
-            annualFeeRange: [0, MAX_ANNUAL_FEE],
+            joiningFeeRange: [0, maxJoiningFee],
+            annualFeeRange: [0, maxAnnualFee],
             benefitCategories: [],
         });
     };
@@ -157,8 +157,7 @@ const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount,
                 </button>
                 {expandedSections.bank && (
                     <div className="space-y-2 ml-1">
-                        {BANKS.map(bank => {
-                            const icon = getBankIcon(bank);
+                        {banksWithCards.map(({ bank, count }) => {
                             return (
                                 <div key={bank} className="flex items-center gap-2">
                                     <Checkbox
@@ -166,9 +165,10 @@ const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount,
                                         checked={filters.banks.includes(bank)}
                                         onCheckedChange={() => toggleBank(bank)}
                                     />
-                                    <Label htmlFor={`bank-${bank}`} className="flex items-center gap-2 text-sm cursor-pointer font-normal">
-                                        {icon && <img src={icon} alt="" className="h-4 w-4 object-contain" />}
-                                        {bank}
+                                    <Label htmlFor={`bank-${bank}`} className="flex items-center gap-2 text-sm cursor-pointer font-normal flex-1">
+                                        <BankLogo bankName={bank} className="h-4 w-4" />
+                                        <span>{bank}</span>
+                                        <span className="text-[10px] text-muted-foreground ml-auto">({count})</span>
                                     </Label>
                                 </div>
                             );
@@ -249,8 +249,8 @@ const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount,
                             value={filters.joiningFeeRange}
                             onValueChange={(val) => onFiltersChange({ ...filters, joiningFeeRange: val as [number, number] })}
                             min={0}
-                            max={MAX_JOINING_FEE}
-                            step={500}
+                            max={maxJoiningFee}
+                            step={FEE_STEP}
                         />
                         <div className="flex justify-between text-xs text-muted-foreground">
                             <span>{formatFee(filters.joiningFeeRange[0])}</span>
@@ -275,8 +275,8 @@ const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount,
                             value={filters.annualFeeRange}
                             onValueChange={(val) => onFiltersChange({ ...filters, annualFeeRange: val as [number, number] })}
                             min={0}
-                            max={MAX_ANNUAL_FEE}
-                            step={500}
+                            max={maxAnnualFee}
+                            step={FEE_STEP}
                         />
                         <div className="flex justify-between text-xs text-muted-foreground">
                             <span>{formatFee(filters.annualFeeRange[0])}</span>

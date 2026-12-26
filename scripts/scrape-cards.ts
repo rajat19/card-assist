@@ -14,11 +14,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser } from 'playwright';
+import { chromium } from 'playwright';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import {
     GEMINI_MODEL,
-    PAGE_TIMEOUT_MS,
     SCRAPE_DELAY_MS,
     SUSPICIOUS_CHANGE_FACTOR,
     CARDS_DIR,
@@ -26,37 +25,15 @@ import {
     BATCH_SIZE,
     retryWithBackoff,
 } from './scrape-config.js';
+import {
+    CARD_JSON_SHAPE,
+    EXTRACTION_RULES,
+    fetchPageText,
+    schemaIssues,
+    type CardJson,
+} from './extraction-prompt';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
-
-interface CardJson {
-    name: string;
-    bankName: string;
-    cardType: string;
-    description?: string;
-    benefits: {
-        category: string;
-        type: string;
-        value: number;
-        description?: string;
-    }[];
-    perks?: {
-        category: string;
-        title: string;
-        description?: string;
-    }[];
-    feesAndCharges: {
-        annual: { value: number; type: string; description?: string };
-        joining: { value: number; type: string; description?: string };
-        cashWithdrawal: { value: number; type: string; description?: string };
-        forex: { value: number; type: string; description?: string };
-        fuelTransaction?: { value: number; type: string; description?: string };
-        [key: string]: unknown;
-    };
-    link: string;
-    updatedAt?: string;
-    dataSource?: 'manual' | 'scraped';
-}
 
 interface DiffEntry {
     cardName: string;
@@ -80,14 +57,20 @@ function parseArgs() {
     let bankFilter: string | undefined;
     let dryRun = false;
     let mock = false;
+    let pendingOnly = false;
+    let limit = Number.POSITIVE_INFINITY;
 
     for (const arg of args) {
         if (arg.startsWith('--bank=')) bankFilter = arg.split('=')[1];
         if (arg === '--dry-run') dryRun = true;
         if (arg === '--mock') mock = true;
+        // Only enrich stubs added by discover-cards.ts — useful for working
+        // through a large discovery backlog without re-scraping known cards.
+        if (arg === '--pending-only') pendingOnly = true;
+        if (arg.startsWith('--limit=')) limit = Number(arg.split('=')[1]) || Number.POSITIVE_INFINITY;
     }
 
-    return { bankFilter, dryRun, mock };
+    return { bankFilter, dryRun, mock, pendingOnly, limit };
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
@@ -115,26 +98,6 @@ function sleep(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-// ── Page fetching ──────────────────────────────────────────────────────────────
-
-async function fetchPageText(browser: Browser, url: string): Promise<string> {
-    const page = await browser.newPage();
-    try {
-        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: PAGE_TIMEOUT_MS });
-        // Wait a bit for JS-rendered content
-        await page.waitForTimeout(3000);
-        // Extract text, strip scripts/styles
-        const text = await page.evaluate(() => {
-            // Remove script and style elements
-            document.querySelectorAll('script, style, noscript, svg, iframe').forEach((el) => el.remove());
-            return document.body?.innerText ?? '';
-        });
-        return text.slice(0, 15_000); // Cap to ~15k chars to manage token count
-    } finally {
-        await page.close();
-    }
-}
-
 // ── AI extraction ──────────────────────────────────────────────────────────────
 
 interface PageData {
@@ -147,56 +110,15 @@ function buildBatchExtractionPrompt(pages: PageData[]): string {
 
 Given the text contents of multiple bank credit card pages, extract or update the details for each card.
 Return a valid JSON **array** of objects, where each object has the exact structure below.
-There should be exactly ${pages.length} items in the array, one for each card provided in the input, IN THE EXACT SAME ORDER.
+There should be exactly ${pages.length} items in the array, one for each card provided in the input.
 
 REQUIRED JSON structure for each card:
 [
-  {
-    "name": "Card Name",
-    "bankName": "Bank Name",
-    "cardType": "premium" | "regular" | "entry" | "cobrand",
-    "description": "One-line description",
-    "benefits": [
-      {
-        "category": "Category name (e.g. Shopping, Dining, Amazon, Swiggy, Travel, Fuel, Groceries, Online Shopping, Entertainment, Utilities, General)",
-        "type": "cashback" | "reward_points" | "miles" | "discount" | "waiver" | "rebate" | "reimbursement" | "voucher" | "fixed",
-        "value": <number: percentage value or multiplier>,
-        "description": "Optional detail"
-      }
-    ],
-    "perks": [
-      {
-        "category": "Category name (e.g. Travel, Entertainment, Insurance, Dining, Lifestyle, General)",
-        "title": "Short title (e.g. Priority Pass Lounge Access, BookMyShow BOGO)",
-        "description": "Full description of the perk"
-      }
-    ],
-    "feesAndCharges": {
-      "annual": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "joining": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "cashWithdrawal": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "forex": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" },
-      "fuelTransaction": { "value": <number>, "type": "fixed" | "percentage", "description": "optional" }
-    },
-    "link": "URL"
-  }
+  ${CARD_JSON_SHAPE}
 ]
 
-RULES:
-- Return ONLY a valid JSON array of objects, no markdown fences, no extra text.
-- If a value is not found on the page, use the existing value from the current data provided below for that card.
-- For fees, the value should be the numeric amount (e.g. 500 for ₹500, or 3.5 for 3.5%).
-- cardType should be one of: premium, regular, entry, cobrand.
-- Keep the bankName and link exactly as provided in the fallback.
-- BENEFITS vs PERKS — this is critical:
-  - "benefits" = EARNING RATES only. Things with a percentage or multiplier: cashback %, reward points per ₹100, miles per ₹100, discount %.
-    Examples: "5% cashback on Amazon", "2 RP per ₹100 on dining", "1% fuel surcharge waiver"
-    The "value" field must be the rate/percentage (e.g. 5 for 5%, 2 for 2x).
-  - "perks" = FEATURES and PRIVILEGES. Things you GET, not rates you EARN:
-    Examples: "Complimentary lounge access", "Priority Pass membership", "₹5000 welcome voucher",
-    "BookMyShow BOGO", "Golf rounds", "Insurance cover", "Concierge service", "Membership (Swiggy One, EazyDiner)"
-    The "title" should be a concise phrase (under 50 chars). Use "description" for the full detail.
-  - If unsure, ask: "Does this have a meaningful percentage/rate?" → benefit. "Is this a feature you receive?" → perk.
+${EXTRACTION_RULES}
+- If a non-fee value is not found on the page, reuse the existing value from the current data below.
 
 CURRENT CARD DATA & PAGE TEXTS (Input):
 ${pages.map((p, i) => `--- CARD ${i + 1}: ${p.cardInfo.name} ---
@@ -206,25 +128,57 @@ PAGE TEXT:
 ${p.pageText}`).join('\n\n')}`;
 }
 
+const normName = (name: unknown) => String(name ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * Pair model output with its input by link, then by name, never by position:
+ * a missing, extra or reordered item would otherwise give a card another
+ * card's data. Inputs with no (valid) match are absent from the map.
+ */
+function matchResults(pages: PageData[], parsed: CardJson[]): Map<CardJson, CardJson> {
+    const results = new Map<CardJson, CardJson>();
+    for (const card of parsed) {
+        const page =
+            pages.find((p) => p.cardInfo.link === card?.link) ??
+            pages.find((p) => normName(p.cardInfo.name) === normName(card?.name));
+        if (!page) {
+            console.error(`     ✗ AI returned a card matching no input ("${card?.name}"), dropped`);
+            continue;
+        }
+        if (results.has(page.cardInfo)) continue; // duplicate: keep the first
+        if (!card.name || !card.benefits || !card.feesAndCharges) {
+            console.error(`     ✗ AI response missing required fields for "${page.cardInfo.name}"`);
+            continue;
+        }
+        results.set(page.cardInfo, card);
+    }
+    return results;
+}
+
 async function extractCardsBatchData(
     genAI: GoogleGenerativeAI,
     pages: PageData[],
     isMock: boolean
-): Promise<CardJson[]> {
-    if (pages.length === 0) return [];
+): Promise<Map<CardJson, CardJson>> {
+    if (pages.length === 0) return new Map();
 
     if (isMock) {
         console.log(`     🤖 MOCK MODE: Faking extraction for ${pages.length} cards...`);
         await sleep(1000); // simulate API delay
-        return pages.map(p => ({
+        // Reversed so the mock also exercises name/link matching.
+        return matchResults(pages, pages.map(p => ({
             ...p.cardInfo,
             description: p.cardInfo.description || 'Mock updated description',
             benefits: p.cardInfo.benefits?.length ? p.cardInfo.benefits : [{ category: 'General', type: 'cashback', value: 1 }],
             perks: p.cardInfo.perks?.length ? p.cardInfo.perks : [{ category: 'Travel', title: 'Mock Lounge Access' }]
-        }));
+        })).reverse());
     }
 
-    const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
+    const model = genAI.getGenerativeModel({
+        model: GEMINI_MODEL,
+        // JSON mode: no regex fishing for the array in prose.
+        generationConfig: { responseMimeType: 'application/json' },
+    });
     const prompt = buildBatchExtractionPrompt(pages);
 
     const result = await retryWithBackoff(
@@ -233,26 +187,14 @@ async function extractCardsBatchData(
     );
     const text = result.response.text();
 
-    const jsonMatch = text.match(/\[[\s\S]*\]/);
-    if (!jsonMatch) {
-        console.error('     ✗ Failed to extract JSON array from AI response');
-        console.error('     Response was:', text.substring(0, 300) + '...');
-        return [];
-    }
-
     try {
-        const parsed = JSON.parse(jsonMatch[0]) as CardJson[];
-        return parsed.map((card, i) => {
-            const original = pages[i]?.cardInfo;
-            if (!card.name || !card.benefits || !card.feesAndCharges) {
-                console.error(`     ✗ AI response missing required fields for "${original?.name || 'unknown'}"`);
-                return original; // Fallback to original
-            }
-            return card;
-        });
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed)) throw new Error('not an array');
+        return matchResults(pages, parsed as CardJson[]);
     } catch {
         console.error('     ✗ Failed to parse AI JSON for batch');
-        return [];
+        console.error('     Response was:', text.substring(0, 300) + '...');
+        return new Map();
     }
 }
 
@@ -264,6 +206,7 @@ function diffCards(oldCard: CardJson, newCard: CardJson): { diffs: DiffEntry[]; 
 
     // Compare simple fields
     for (const field of ['name', 'cardType', 'description'] as const) {
+        if (field === 'name' && oldCard.status !== 'pending') continue; // pinned in applyValidChanges
         if (oldCard[field] !== newCard[field]) {
             diffs.push({ cardName: oldCard.name, field, oldValue: oldCard[field], newValue: newCard[field] });
         }
@@ -272,17 +215,27 @@ function diffCards(oldCard: CardJson, newCard: CardJson): { diffs: DiffEntry[]; 
     // Compare fees — check for suspicious changes
     const feeKeys = ['annual', 'joining', 'cashWithdrawal', 'forex', 'fuelTransaction'] as const;
     for (const key of feeKeys) {
-        const oldFee = oldCard.feesAndCharges?.[key];
-        const newFee = newCard.feesAndCharges?.[key];
-        if (!oldFee || !newFee) continue;
-
-        const oldVal = typeof oldFee === 'object' && oldFee !== null ? (oldFee as { value: number }).value : 0;
-        const newVal = typeof newFee === 'object' && newFee !== null ? (newFee as { value: number }).value : 0;
+        const oldVal = oldCard.feesAndCharges?.[key]?.value ?? null;
+        const newVal = newCard.feesAndCharges?.[key]?.value ?? null;
 
         if (oldVal !== newVal) {
-            const entry = { cardName: oldCard.name, field: `feesAndCharges.${key}`, oldValue: oldVal, newValue: newVal };
+            const field = `feesAndCharges.${key}`;
+            const entry = { cardName: oldCard.name, field, oldValue: oldVal, newValue: newVal };
+            // A known fee going missing or to 0 is what a truncated page, a
+            // challenge page or a lazy extraction looks like. Keep the old value;
+            // a real change to "free" needs a manual edit.
+            if (oldVal != null && (newVal == null || (oldVal > 0 && newVal === 0))) {
+                rejections.push({
+                    cardName: oldCard.name,
+                    reason: `Known fee erased: ${field} changed from ${oldVal} to ${newVal}; keeping ${oldVal}`,
+                    field,
+                    oldValue: oldVal,
+                    newValue: newVal,
+                });
+                continue;
+            }
             // Check for suspicious jump
-            if (oldVal > 0 && newVal > 0) {
+            if (oldVal != null && newVal != null && oldVal > 0 && newVal > 0) {
                 const ratio = Math.max(newVal / oldVal, oldVal / newVal);
                 if (ratio > SUSPICIOUS_CHANGE_FACTOR) {
                     rejections.push({
@@ -299,9 +252,12 @@ function diffCards(oldCard: CardJson, newCard: CardJson): { diffs: DiffEntry[]; 
         }
     }
 
-    // Compare benefits (simplified — check count and total values)
-    const oldBenefitSummary = oldCard.benefits?.map((b) => `${b.category}:${b.value}`).sort().join(',');
-    const newBenefitSummary = newCard.benefits?.map((b) => `${b.category}:${b.value}`).sort().join(',');
+    // Compare benefits on every field that changes the computed value, so a
+    // "per ₹100 → per ₹200" or cap correction counts as a change.
+    const benefitKey = (b: CardJson['benefits'][number]) =>
+        [b.category, b.type, b.value, b.perInr, b.capPerMonthInr, b.capPerYearInr, b.minTxnInr].join('|');
+    const oldBenefitSummary = oldCard.benefits?.map(benefitKey).sort().join(',');
+    const newBenefitSummary = newCard.benefits?.map(benefitKey).sort().join(',');
     if (oldBenefitSummary !== newBenefitSummary) {
         diffs.push({
             cardName: oldCard.name,
@@ -309,6 +265,20 @@ function diffCards(oldCard: CardJson, newCard: CardJson): { diffs: DiffEntry[]; 
             oldValue: oldCard.benefits?.map((b) => `${b.category}: ${b.value}%`).join(', '),
             newValue: newCard.benefits?.map((b) => `${b.category}: ${b.value}%`).join(', '),
         });
+    }
+
+    const other = {
+        perks: (c: CardJson) => c.perks?.map((p) => p.title).sort(),
+        lounge: (c: CardJson) => c.lounge,
+        networks: (c: CardJson) => c.networks?.slice().sort(),
+        'feesAndCharges.annualFeeWaiver': (c: CardJson) => c.feesAndCharges?.annualFeeWaiver,
+    };
+    for (const [field, pick] of Object.entries(other)) {
+        const oldValue = pick(oldCard);
+        const newValue = pick(newCard);
+        if (JSON.stringify(oldValue) !== JSON.stringify(newValue)) {
+            diffs.push({ cardName: oldCard.name, field, oldValue, newValue });
+        }
     }
 
     return { diffs, rejections };
@@ -327,11 +297,16 @@ function applyValidChanges(oldCard: CardJson, newCard: CardJson, rejections: Rej
         }
     }
 
-    // Preserve link and bankName from old data (never override these)
+    // Preserve link and bankName from old data (never override these). Name too,
+    // once the card is published; a discovered stub's slug-derived name may be fixed.
+    if (oldCard.status !== 'pending') merged.name = oldCard.name;
     merged.link = oldCard.link;
     merged.bankName = oldCard.bankName;
     merged.updatedAt = today;
     merged.dataSource = 'scraped';
+    // A discovered stub becomes visible in the app only once it has real
+    // benefit data; without any, it stays pending and hidden.
+    merged.status = merged.benefits?.length ? 'published' : 'pending';
 
     return merged;
 }
@@ -339,7 +314,7 @@ function applyValidChanges(oldCard: CardJson, newCard: CardJson, rejections: Rej
 // ── Main ───────────────────────────────────────────────────────────────────────
 
 async function main() {
-    const { bankFilter, dryRun, mock } = parseArgs();
+    const { bankFilter, dryRun, mock, pendingOnly, limit } = parseArgs();
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey && !mock) {
@@ -374,20 +349,43 @@ async function main() {
     let cardsProcessed = 0;
     let cardsUpdated = 0;
     let cardsFailed = 0;
+    let quotaExhausted = false;
 
     try {
         for (const bankSlug of banksToScrape) {
+            if (quotaExhausted) break;
             const cards = readBankCards(bankSlug);
             if (cards.length === 0) {
                 console.log(`⏭  ${bankSlug}: no cards found, skipping`);
                 continue;
             }
 
-            console.log(`\n📦 ${bankSlug} (${cards.length} cards)`);
-            const updatedCards: CardJson[] = [];
+            // Cards excluded by --pending-only / --limit pass through untouched.
+            // Imported open-data cards whose link is only the bank's card index have no page to scrape.
+            const selected = cards.filter(
+                (c) => !c.openData?.placeholderLink && (!pendingOnly || c.status === 'pending'),
+            );
+            const targets = new Set(selected.slice(0, limit));
+            const skipped = cards.filter((c) => !targets.has(c));
 
-            for (let i = 0; i < cards.length; i += BATCH_SIZE) {
-                const batchCards = cards.slice(i, i + BATCH_SIZE);
+            if (targets.size === 0) {
+                console.log(`⏭  ${bankSlug}: nothing to scrape with the current filters`);
+                continue;
+            }
+
+            console.log(
+                `\n📦 ${bankSlug} (${targets.size} of ${cards.length} card${cards.length === 1 ? '' : 's'})`,
+            );
+            // Keyed by the original record so the file keeps its existing order.
+            const results = new Map<CardJson, CardJson>();
+            const queue = [...targets];
+
+            const save = () => {
+                if (!dryRun) writeBankCards(bankSlug, cards.map((c) => results.get(c) ?? c));
+            };
+
+            for (let i = 0; i < queue.length && !quotaExhausted; i += BATCH_SIZE) {
+                const batchCards = queue.slice(i, i + BATCH_SIZE);
                 console.log(`\n  --- Processing Batch ${i / BATCH_SIZE + 1} (${batchCards.length} cards) ---`);
 
                 const validPages: PageData[] = [];
@@ -401,7 +399,7 @@ async function main() {
                         const pageText = await fetchPageText(browser, card.link);
                         if (pageText.length < 200) {
                             console.log('       ⚠ Page text too short, skipping AI extraction');
-                            updatedCards.push(card);
+                            results.set(card, card);
                             cardsFailed++;
                             continue;
                         }
@@ -410,7 +408,7 @@ async function main() {
                     } catch (err) {
                         const errMsg = err instanceof Error ? err.message : String(err);
                         console.log(`       ✗ Error: ${errMsg}`);
-                        updatedCards.push(card); // Keep existing
+                        results.set(card, card); // Keep existing
                         cardsFailed++;
                     }
 
@@ -422,21 +420,28 @@ async function main() {
                 if (validPages.length === 0) continue;
 
                 console.log(`\n    🤖 Extracting data for ${validPages.length} active valid pages via Gemini...`);
-                const extractedBatch = await extractCardsBatchData(genAI, validPages, mock);
-
-                if (extractedBatch.length === 0) {
-                    console.log('    ✗ Batch extraction failed, keeping all existing data for batch');
-                    for (const { cardInfo } of validPages) {
-                        updatedCards.push(cardInfo);
-                        cardsFailed++;
+                // One failed Gemini call costs this batch, not the whole bank.
+                let extractedBatch = new Map<CardJson, CardJson>();
+                try {
+                    extractedBatch = await extractCardsBatchData(genAI, validPages, mock);
+                } catch (err) {
+                    console.log(`    ✗ Extraction error: ${err instanceof Error ? err.message : String(err)}`);
+                    // retryWithBackoff already waited out 429s; another one means the quota is gone.
+                    if ((err as { status?: number })?.status === 429) {
+                        console.log('    ✗ Gemini quota exhausted, stopping the run after saving progress');
+                        quotaExhausted = true;
                     }
-                    continue;
                 }
 
                 // Diff & validate for each extracted card
-                for (let j = 0; j < extractedBatch.length; j++) {
-                    const original = validPages[j].cardInfo;
-                    const extracted = extractedBatch[j];
+                for (const { cardInfo: original } of validPages) {
+                    const extracted = extractedBatch.get(original);
+                    if (!extracted) {
+                        console.log(`      ✗ No usable extraction for ${original.name}, keeping existing data`);
+                        results.set(original, original);
+                        cardsFailed++;
+                        continue;
+                    }
 
                     const { diffs, rejections } = diffCards(original, extracted);
                     allDiffs.push(...diffs);
@@ -455,20 +460,27 @@ async function main() {
                             console.log(`        ${d.field}: ${JSON.stringify(d.oldValue)} → ${JSON.stringify(d.newValue)}`);
                         }
                         const merged = applyValidChanges(original, extracted, rejections);
-                        updatedCards.push(merged);
+                        const issues = schemaIssues(merged);
+                        if (issues.length > 0) {
+                            const reason = `Failed card schema, keeping existing data: ${issues.join('; ')}`;
+                            console.log(`        ✗ ${reason}`);
+                            allRejections.push({ cardName: original.name, reason });
+                            results.set(original, original);
+                            cardsFailed++;
+                            continue;
+                        }
+                        results.set(original, merged);
                         cardsUpdated++;
                     } else {
                         console.log(`      ✓ No changes detected for ${original.name}`);
-                        updatedCards.push(original);
+                        results.set(original, original);
                     }
                 }
+                // Written per batch so a later failure or crash can't discard this one.
+                save();
             }
 
-            // Write updated data
-            if (!dryRun) {
-                writeBankCards(bankSlug, updatedCards);
-                console.log(`\n  ✓ Written ${bankSlug} JSON`);
-            }
+            if (!dryRun) console.log(`\n  ✓ Written ${bankSlug} JSON`);
         }
     } finally {
         await browser.close();

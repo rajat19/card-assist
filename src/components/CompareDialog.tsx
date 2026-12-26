@@ -2,11 +2,19 @@ import { useCompare } from '@/contexts/CompareContext';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { getBankIcon, getBankColor } from '@/data/bankIcons';
-import { Check, X, CreditCard as CardIcon, Scale } from 'lucide-react';
+import { getBankColor } from '@/data/bankIcons';
+import BankLogo from '@/components/BankLogo';
+import ScoreBadge from '@/components/ScoreBadge';
+import { scoreCard } from '@/lib/cardScore';
+import { Check, X, Scale } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import BenefitPill from '@/components/BenefitPill';
 import PerkItem from '@/components/PerkItem';
+import { annualFeeWaiverText, formatFee } from '@/lib/fees';
+import { baseRate, headlineRate, formatRatePct } from '@/lib/rewardValue';
+import { estimateNetValue, formatSignedInr, hasSpend } from '@/lib/netValue';
+import { readStoredProfile } from '@/hooks/use-spend-profile';
+import { formatBenefitValue } from '@/lib/benefitUtils';
 
 interface CompareDialogProps {
     open: boolean;
@@ -15,6 +23,10 @@ interface CompareDialogProps {
 
 export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
     const { selectedCards, toggleCardToCompare } = useCompare();
+    // Read on each open render: Index owns the profile and persists every change,
+    // so a second hook instance here would freeze at the value from app load.
+    const profile = open ? readStoredProfile() : {};
+    const showNetValue = hasSpend(profile);
 
     if (selectedCards.length === 0) return null;
 
@@ -43,7 +55,6 @@ export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
                             {/* --- ROW: Header --- */}
                             <div className="sticky left-0 bg-background z-20"></div>
                             {selectedCards.map(card => {
-                                const bankIcon = getBankIcon(card.bankName);
                                 const bankColor = getBankColor(card.bankName);
                                 return (
                                     <div key={`header-${card.name}`} className="h-[180px] p-5 rounded-t-xl border-x border-t border-border/50 flex flex-col relative shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)]" style={{ backgroundColor: `${bankColor.bg}10` }}>
@@ -58,7 +69,7 @@ export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
                                         </Button>
                                         <div className="flex items-center gap-3 mb-3 shrink-0 z-10">
                                             <div className="w-10 h-10 rounded-lg bg-background flex items-center justify-center shadow-sm border border-border/40">
-                                                {bankIcon ? <img src={bankIcon} className="w-6 h-6 object-contain" /> : <CardIcon className="w-5 h-5" style={{ color: bankColor.accent }} />}
+                                                <BankLogo bankName={card.bankName} className="w-6 h-6" />
                                             </div>
                                             <Badge variant="secondary" className="bg-background/80">{card.cardType}</Badge>
                                         </div>
@@ -71,15 +82,29 @@ export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
                             })}
 
 
+                            {/* --- ROW: Score --- */}
+                            <div className="sticky left-0 bg-background z-10 flex items-center font-medium text-muted-foreground border-b border-border/50 py-5">
+                                Score
+                            </div>
+                            {selectedCards.map(card => {
+                                const score = scoreCard(card);
+                                return (
+                                    <div key={`score-${card.name}`} className="flex items-center gap-3 border-x border-b border-border/50 p-5 bg-background">
+                                        <ScoreBadge score={score} />
+                                        <span className="text-[11px] text-muted-foreground leading-snug">
+                                            {score.parts.map(p => `${p.label} ${Math.round(p.points)}/${p.max}`).join(' · ')}
+                                        </span>
+                                    </div>
+                                );
+                            })}
+
                             {/* --- ROW: Joining Fee --- */}
                             <div className="sticky left-0 bg-background z-10 flex items-center font-medium text-muted-foreground border-b border-border/50 py-5">
                                 Joining Fee
                             </div>
                             {selectedCards.map(card => (
                                 <div key={`joining-${card.name}`} className="flex items-center font-semibold border-x border-b border-border/50 p-5 bg-background">
-                                    {card.feesAndCharges.joining.type === 'fixed'
-                                        ? card.feesAndCharges.joining.value === 0 ? 'Free' : `₹${card.feesAndCharges.joining.value.toLocaleString('en-IN')}`
-                                        : `${card.feesAndCharges.joining.value}%`}
+                                    {formatFee(card.feesAndCharges.joining, 'Free')}
                                 </div>
                             ))}
 
@@ -89,10 +114,13 @@ export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
                                 Annual Fee
                             </div>
                             {selectedCards.map(card => (
-                                <div key={`annual-${card.name}`} className="flex items-center font-semibold border-x border-b border-border/50 p-5 bg-background">
-                                    {card.feesAndCharges.annual.type === 'fixed'
-                                        ? card.feesAndCharges.annual.value === 0 ? 'Lifetime Free' : `₹${card.feesAndCharges.annual.value.toLocaleString('en-IN')}`
-                                        : `${card.feesAndCharges.annual.value}%`}
+                                <div key={`annual-${card.name}`} className="flex flex-col justify-center font-semibold border-x border-b border-border/50 p-5 bg-background">
+                                    <span>{formatFee(card.feesAndCharges.annual, 'Lifetime Free')}</span>
+                                    {annualFeeWaiverText(card.feesAndCharges) && (
+                                        <span className="text-[11px] font-normal text-muted-foreground mt-1">
+                                            {annualFeeWaiverText(card.feesAndCharges)}
+                                        </span>
+                                    )}
                                 </div>
                             ))}
 
@@ -103,7 +131,7 @@ export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
                             </div>
                             {selectedCards.map(card => (
                                 <div key={`forex-${card.name}`} className="flex items-center font-semibold border-x border-b border-border/50 p-5 bg-background">
-                                    {card.feesAndCharges.forex.value > 0 ? `${card.feesAndCharges.forex.value}%` : 'Zero Markup'}
+                                    {formatFee(card.feesAndCharges.forex, 'Zero markup')}
                                 </div>
                             ))}
 
@@ -113,21 +141,55 @@ export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
                                 Key Earning Rate
                             </div>
                             {selectedCards.map(card => {
-                                const generalReward = card.benefits.find(b => b.category.toLowerCase() === 'general');
-                                const topBenefit = card.benefits.find(b => b.category.toLowerCase() !== 'general') || generalReward;
+                                const top = headlineRate(card);
+                                const base = baseRate(card);
                                 return (
                                     <div key={`earn-${card.name}`} className="h-full border-x border-b border-border/50 p-5 bg-background flex flex-col justify-center">
                                         <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 text-sm">
-                                            {topBenefit ? (
-                                                <div><span className="font-bold text-foreground">{topBenefit.value}{topBenefit.type === 'cashback' ? '%' : 'x'}</span> on <span className="font-medium text-foreground/80">{topBenefit.category}</span></div>
-                                            ) : 'N/A'}
-                                            {generalReward && generalReward !== topBenefit && (
-                                                <div className="text-muted-foreground mt-1.5 text-xs font-medium">Base: {generalReward.value}{generalReward.type === 'cashback' ? '%' : 'x'}</div>
+                                            {top ? (
+                                                <div>
+                                                    <span className="font-bold text-foreground">
+                                                        {formatBenefitValue(top.benefit)}
+                                                    </span>{' '}
+                                                    on <span className="font-medium text-foreground/80">{top.benefit.category}</span>
+                                                    <span className="block text-xs text-muted-foreground mt-0.5">
+                                                        ≈{formatRatePct(top.ratePct)} effective
+                                                    </span>
+                                                </div>
+                                            ) : 'Not published'}
+                                            {base && base.benefit !== top?.benefit && (
+                                                <div className="text-muted-foreground mt-1.5 text-xs font-medium">
+                                                    Base: {formatBenefitValue(base.benefit)} (≈{formatRatePct(base.ratePct)})
+                                                </div>
                                             )}
                                         </div>
                                     </div>
                                 );
                             })}
+
+                            {/* --- ROW: Estimated net value (only with a spend profile) --- */}
+                            {showNetValue && (
+                                <>
+                                    <div className="sticky left-0 bg-background z-10 flex items-center font-medium text-muted-foreground border-b border-border/50 py-5">
+                                        Est. net value / year
+                                    </div>
+                                    {selectedCards.map(card => {
+                                        const estimate = estimateNetValue(card, profile);
+                                        return (
+                                            <div key={`net-${card.name}`} className="flex flex-col justify-center border-x border-b border-border/50 p-5 bg-background">
+                                                <span className={`font-bold ${estimate.netAnnualValueInr >= 0 ? 'text-emerald-600 dark:text-emerald-500' : 'text-destructive'}`}>
+                                                    {formatSignedInr(estimate.netAnnualValueInr)}
+                                                </span>
+                                                <span className="text-[11px] text-muted-foreground mt-1">
+                                                    {formatSignedInr(estimate.annualRewardInr)} rewards −{' '}
+                                                    {formatSignedInr(estimate.effectiveAnnualFeeInr)} fee
+                                                    {estimate.waiverApplied && ' (waived)'}
+                                                </span>
+                                            </div>
+                                        );
+                                    })}
+                                </>
+                            )}
 
 
                             {/* --- ROW: Benefits & Perks --- */}
@@ -143,7 +205,7 @@ export function CompareDialog({ open, onOpenChange }: CompareDialogProps) {
                                                 <h4 className="text-[13px] uppercase tracking-wider font-semibold text-muted-foreground">Key Benefits</h4>
                                                 <div className="flex flex-wrap gap-1.5">
                                                     {card.benefits.map((benefit, i) => (
-                                                        <BenefitPill key={i} benefit={benefit} accentColor={bankColor.accent} />
+                                                        <BenefitPill key={i} benefit={benefit} card={card} accentColor={bankColor.accent} />
                                                     ))}
                                                 </div>
                                             </div>
