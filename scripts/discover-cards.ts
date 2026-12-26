@@ -94,7 +94,7 @@ function nameFromSlug(url: string): string {
 function cleanAnchorText(raw: string): string {
     const text = raw
         .replace(/<!--[\s\S]*?-->/g, ' ')
-        .replace(/-->|<!--/g, ' ')
+        .replace(/--!?>|<!--/g, ' ')
         .split(/[.|•·—–]|\s{2,}/)[0]
         .replace(/\s+/g, ' ')
         .trim();
