@@ -256,8 +256,8 @@ function diffCards(oldCard: CardJson, newCard: CardJson): { diffs: DiffEntry[]; 
     // "per ₹100 → per ₹200" or cap correction counts as a change.
     const benefitKey = (b: CardJson['benefits'][number]) =>
         [b.category, b.type, b.value, b.perInr, b.capPerMonthInr, b.capPerYearInr, b.minTxnInr].join('|');
-    const oldBenefitSummary = oldCard.benefits?.map(benefitKey).sort().join(',');
-    const newBenefitSummary = newCard.benefits?.map(benefitKey).sort().join(',');
+    const oldBenefitSummary = oldCard.benefits?.map(benefitKey).sort((a, b) => a.localeCompare(b)).join(',');
+    const newBenefitSummary = newCard.benefits?.map(benefitKey).sort((a, b) => a.localeCompare(b)).join(',');
     if (oldBenefitSummary !== newBenefitSummary) {
         diffs.push({
             cardName: oldCard.name,

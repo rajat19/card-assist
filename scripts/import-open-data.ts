@@ -39,6 +39,9 @@ const cardsDir = path.join(ROOT, CARDS_DIR);
 const REPORT_PATH = path.join(ROOT, 'reports', 'open-data-review.md');
 const today = new Date().toISOString().slice(0, 10);
 
+/** Remote dataset text goes into logs; strip control characters so it can't forge log lines. */
+const logSafe = (value: unknown) => String(value).replace(/\p{Cc}/gu, ' ');
+
 const CA_BASE = 'https://cardadvisor.in/data';
 const GH_REPO = 'technomadindie/india-credit-card-benefits';
 const GH_TREE = `https://api.github.com/repos/${GH_REPO}/git/trees/main?recursive=1`;
@@ -616,7 +619,7 @@ export function mergeInto(card: CardRec, group: OpenCard[], bank: string, confli
     if (compared.size) {
         for (const o of compared) addSource(card, o.source);
         card.openData!.crossCheck = {
-            date: [...compared].map((o) => o.source.snapshot).sort().pop()!,
+            date: [...compared].map((o) => o.source.snapshot).sort((a, b) => a.localeCompare(b)).pop()!,
             agreed: stats.agreed,
             conflicts: disagreed,
         };
@@ -625,7 +628,7 @@ export function mergeInto(card: CardRec, group: OpenCard[], bank: string, confli
     if (used.size) {
         for (const o of used) addSource(card, o.source);
         card.openData!.filled = filled;
-        if (card.dataSource === 'open-data') card.updatedAt = [...used].map((o) => o.asOf).sort().pop();
+        if (card.dataSource === 'open-data') card.updatedAt = [...used].map((o) => o.asOf).sort((a, b) => a.localeCompare(b)).pop();
     }
     return stats;
 }
@@ -646,7 +649,7 @@ function newCard(group: OpenCard[], bankName: string, slug: string): CardRec {
             cashWithdrawal: { value: null, type: 'percentage' }, forex: { value: null, type: 'percentage' },
         },
         link,
-        updatedAt: group.map((o) => o.asOf).sort().pop(),
+        updatedAt: group.map((o) => o.asOf).sort((a, b) => a.localeCompare(b)).pop(),
         dataSource: 'open-data',
         status: benefitsSrc ? 'published' : 'pending',
     };
@@ -680,7 +683,7 @@ async function loadOpenCards(unmapped: Map<string, number>): Promise<OpenCard[]>
     await sleep(1000);
     const lounges = await getJson<{ cards: CaLounge[] }>(`${CA_BASE}/lounges.json`);
     const ca = readCardAdvisor(cards, lounges, unmapped);
-    console.log(`   ${cards.cards.length} cards, snapshot ${cards.asOf}`);
+    console.log(`   ${cards.cards.length} cards, snapshot ${logSafe(cards.asOf)}`);
 
     console.log('⬇  india-credit-card-benefits (GitHub)');
     const ghHeaders: Record<string, string> = { accept: 'application/vnd.github+json' };

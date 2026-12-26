@@ -49,7 +49,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Install Playwright Chromium
         run: npx playwright install chromium --with-deps
@@ -74,10 +74,12 @@ jobs:
       # Discovery needs no API key — it only reads each bank's card index.
       - name: Discover new cards
         if: inputs.discover
+        env:
+          BANK_FILTER: ${{ inputs.bank_filter }}
         run: |
           ARGS=""
-          if [ -n "${{ inputs.bank_filter }}" ]; then
-            ARGS="--bank=${{ inputs.bank_filter }}"
+          if [ -n "$BANK_FILTER" ]; then
+            ARGS="--bank=$BANK_FILTER"
           fi
           npm run discover:cards -- $ARGS
 
@@ -85,18 +87,21 @@ jobs:
         id: scrape
         run: |
           ARGS=""
-          if [ -n "${{ inputs.bank_filter }}" ]; then
-            ARGS="$ARGS --bank=${{ inputs.bank_filter }}"
+          if [ -n "$BANK_FILTER" ]; then
+            ARGS="$ARGS --bank=$BANK_FILTER"
           fi
-          if [ "${{ inputs.pending_only }}" = "true" ]; then
+          if [ "$PENDING_ONLY" = "true" ]; then
             ARGS="$ARGS --pending-only"
           fi
-          if [ -n "${{ inputs.limit }}" ]; then
-            ARGS="$ARGS --limit=${{ inputs.limit }}"
+          if [ -n "$LIMIT" ]; then
+            ARGS="$ARGS --limit=$LIMIT"
           fi
           npx tsx scripts/scrape-cards.ts $ARGS
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BANK_FILTER: ${{ inputs.bank_filter }}
+          PENDING_ONLY: ${{ inputs.pending_only }}
+          LIMIT: ${{ inputs.limit }}
 
       # Fold category synonyms and unstated zeros before review, so the PR diff
       # is the real change rather than formatting noise.

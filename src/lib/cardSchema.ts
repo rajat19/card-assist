@@ -217,5 +217,5 @@ export function nonCanonicalCategories(raw: unknown[]): string[] {
             if (typeof value === 'string' && !isCanonicalCategory(value)) found.add(value);
         }
     }
-    return [...found].sort();
+    return [...found].sort((a, b) => a.localeCompare(b));
 }

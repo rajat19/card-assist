@@ -91,7 +91,7 @@ function bestMatch(card: CreditCard, category: string): Match | null {
     if (applicable.length === 0) return null;
 
     // Best category wins (Dining 5% beats General 1% for a Swiggy spend)…
-    const winner = applicable.reduce((a, b) => (b.ratePct > a.ratePct ? b : a));
+    const winner = applicable.reduce((a, b) => (b.ratePct > a.ratePct ? b : a), applicable[0]);
 
     // …but within that category, several entries of the same type are a tier
     // structure ("12 points per ₹200 up to ₹1.5L, 35 above"). The thresholds
@@ -101,7 +101,7 @@ function bestMatch(card: CreditCard, category: string): Match | null {
             entry.benefit.category === winner.benefit.category &&
             entry.benefit.type === winner.benefit.type,
     );
-    const base = sameCategory.reduce((a, b) => (b.ratePct < a.ratePct ? b : a));
+    const base = sameCategory.reduce((a, b) => (b.ratePct < a.ratePct ? b : a), sameCategory[0]);
 
     return { ...base, tiered: sameCategory.length > 1 };
 }
