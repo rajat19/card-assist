@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import SearchCards, { AiSearchResult } from '@/components/SearchCards';
 import CreditCardItem from '@/components/CreditCardItem';
@@ -23,7 +24,9 @@ import { headlineRate } from '@/lib/rewardValue';
 import { scoreCard } from '@/lib/cardScore';
 import { feeAmount, feeCeilings } from '@/lib/fees';
 import { bestForByCard } from '@/lib/bestFor';
-import { defaultFilters, matchesQuickFilters, type QuickFilterKey } from '@/lib/quickFilters';
+import { matchesQuickFilters, type QuickFilterKey } from '@/lib/quickFilters';
+import { keywordSearchResult } from '@/lib/cardSearch';
+import { parseListParams, writeListParams, type ListSortKey, type ListState } from '@/lib/listParams';
 import type { CreditCard } from '@/types/creditcard';
 
 const SORT_OPTIONS = [
@@ -34,30 +37,54 @@ const SORT_OPTIONS = [
   { value: 'name', label: 'Name (A–Z)' },
 ] as const;
 
-type SortKey = typeof SORT_OPTIONS[number]['value'] | 'relevance';
+type SortKey = ListSortKey;
 
 const PAGE_SIZE = 24;
 
 const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCount: number }) => {
 
-  // AI search state
-  const [aiResult, setAiResult] = useState<AiSearchResult | null>(null);
+  // Search, sort and filters live in the query string (lib/listParams), so a
+  // filtered view can be shared and the back button steps through it.
+  const [params, setParams] = useSearchParams();
+  const ceilings = useMemo(() => feeCeilings(cards), [cards]);
+  const listState = useMemo(() => parseListParams(params, ceilings), [params, ceilings]);
+  const { q: query, filters, quick } = listState;
+  /** Push a new list state; `replace` for changes that shouldn't each get a history entry. */
+  const updateList = (patch: Partial<ListState>, replace = false) => {
+    const next = writeListParams({ ...listState, ...patch }, ceilings);
+    if (next.toString() !== params.toString()) setParams(next, { replace });
+  };
+
   // A returning visitor with a saved spend profile wants their ranking back.
-  const [sort, setSort] = useState<SortKey>(() => (hasSpend(readStoredProfile()) ? 'netValue' : 'score'));
+  const [defaultSort] = useState<ListSortKey>(() => (hasSpend(readStoredProfile()) ? 'netValue' : 'score'));
+  const sort: SortKey = listState.sort ?? defaultSort;
+  const setSort = (next: SortKey, replace = false) => updateList({ sort: next }, replace);
+
+  // An AI ranking can't be rebuilt from the URL (it costs a Gemini call and
+  // varies), so it is kept while `?q=` still matches; otherwise — a shared link,
+  // the back button — the query re-runs as a keyword search.
+  const [aiResult, setAiResult] = useState<AiSearchResult | null>(null);
+  const searchResult = useMemo(
+    () => (!query ? null : aiResult?.query === query ? aiResult : keywordSearchResult(query, cards)),
+    [query, aiResult, cards],
+  );
 
   const { profile, setCategory, setProfile, reset } = useSpendProfile();
   const profileActive = hasSpend(profile);
 
-  // Filter state — fee ranges start at the catalogue's real ceilings.
-  const ceilings = useMemo(() => feeCeilings(cards), [cards]);
-  const [filters, setFilters] = useState<CardFilters>(() => defaultFilters(ceilings));
-  const [quick, setQuick] = useState<QuickFilterKey[]>([]);
+  // Dragging a fee slider would otherwise push one history entry per step.
+  const setFilters = (next: CardFilters) => {
+    const rangesOnly = next.banks === filters.banks && next.cardTypes === filters.cardTypes
+      && next.benefitCategories === filters.benefitCategories;
+    updateList({ filters: next }, rangesOnly);
+  };
+  const setQuick = (next: QuickFilterKey[]) => updateList({ quick: next });
 
   // Ranked across the whole catalogue, so a label doesn't shift as filters change.
   const bestFor = useMemo(() => bestForByCard(cards), [cards]);
 
   // Base list: either AI results or all cards
-  const baseCards = aiResult ? aiResult.cards : cards;
+  const baseCards = searchResult ? searchResult.cards : cards;
 
   // Apply sidebar filters on top
   const filteredCards = useMemo(() => {
@@ -85,7 +112,7 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
 
   // An AI/keyword search already returns a ranking, so leave it alone unless the
   // visitor picks a sort explicitly.
-  const effectiveSort: SortKey = aiResult && sort === 'score' ? 'relevance' : sort;
+  const effectiveSort: SortKey = searchResult && sort === 'score' ? 'relevance' : sort;
 
   const sortedCards = useMemo(() => {
     const list = [...filteredCards];
@@ -122,16 +149,18 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
 
   const handleSearchResults = (result: AiSearchResult) => {
     setAiResult(result);
+    updateList({ q: result.query });
   };
 
   const handleClearSearch = () => {
     setAiResult(null);
+    updateList({ q: '' });
   };
 
   const handleProfileChange = (next: Parameters<typeof setProfile>[0]) => {
     setProfile(next);
     // Entering spends is an implicit request to rank by what they're worth.
-    if (hasSpend(next)) setSort('netValue');
+    if (hasSpend(next)) setSort('netValue', true);
   };
 
   const sidebar = (
@@ -140,12 +169,12 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
         profile={profile}
         onCategoryChange={(category, amount) => {
           setCategory(category, amount);
-          if (amount > 0) setSort('netValue');
+          if (amount > 0) setSort('netValue', true);
         }}
         onProfileChange={handleProfileChange}
         onReset={() => {
           reset();
-          setSort('score');
+          setSort('score', true);
         }}
       />
       <CardFiltersPanel
@@ -185,23 +214,24 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
         <div className="mb-4 lg:hidden">
           <SearchCards
             cards={cards}
+            query={query}
             onSearchResults={handleSearchResults}
             onClearSearch={handleClearSearch}
-            hasActiveSearch={!!aiResult}
+            hasActiveSearch={!!searchResult}
           />
         </div>
 
         {/* AI Results Banner */}
-        {aiResult && (
+        {searchResult && (
           <div className="mb-4 flex items-center justify-between bg-muted/50 rounded-lg px-4 py-3 border border-border/50">
             <div className="flex items-center gap-2 min-w-0">
               <TrendingUp className="h-4 w-4 text-financial-blue shrink-0" />
               <div className="min-w-0">
                 <span className="text-sm font-semibold text-foreground">
-                  {aiResult.isAiPowered ? `Best Cards for "${aiResult.displayQuery}"` : `Results for "${aiResult.displayQuery}"`}
+                  {searchResult.isAiPowered ? `Best Cards for "${searchResult.displayQuery}"` : `Results for "${searchResult.displayQuery}"`}
                 </span>
-                {aiResult.reasoning && (
-                  <p className="text-xs text-muted-foreground mt-0.5 truncate">{aiResult.reasoning}</p>
+                {searchResult.reasoning && (
+                  <p className="text-xs text-muted-foreground mt-0.5 truncate">{searchResult.reasoning}</p>
                 )}
               </div>
             </div>
@@ -215,11 +245,11 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
         {/* Header */}
         <div className="mb-3">
             <h2 className="text-xl font-bold text-foreground">
-              {aiResult ? `${sortedCards.length} Result${sortedCards.length !== 1 ? 's' : ''}` : 'All Credit Cards'}
+              {searchResult ? `${sortedCards.length} Result${sortedCards.length !== 1 ? 's' : ''}` : 'All Credit Cards'}
             </h2>
             <p className="text-sm text-muted-foreground">
-              {aiResult
-                ? `${aiResult.isAiPowered ? 'AI-ranked' : 'Keyword search'} results${filters.banks.length || filters.cardTypes.length || quick.length ? ', filtered' : ''}`
+              {searchResult
+                ? `${searchResult.isAiPowered ? 'AI-ranked' : 'Keyword search'} results${filters.banks.length || filters.cardTypes.length || quick.length ? ', filtered' : ''}`
                 : sortedCards.length === cards.length
                   ? `Browse all ${cards.length} available credit cards`
                   : `Showing ${sortedCards.length} of ${cards.length} credit cards`
@@ -246,7 +276,7 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
                 <SelectValue placeholder="Sort" />
               </SelectTrigger>
               <SelectContent>
-                {aiResult && <SelectItem value="relevance">Search relevance</SelectItem>}
+                {searchResult && <SelectItem value="relevance">Search relevance</SelectItem>}
                 {SORT_OPTIONS.map(option => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.label}
@@ -286,9 +316,10 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
             <div className="sticky top-[72px] max-h-[calc(100vh-88px)] overflow-y-auto space-y-4 pb-4">
               <SearchCards
                 cards={cards}
+                query={query}
                 onSearchResults={handleSearchResults}
                 onClearSearch={handleClearSearch}
-                hasActiveSearch={!!aiResult}
+                hasActiveSearch={!!searchResult}
               />
               {sidebar}
             </div>
@@ -303,8 +334,8 @@ const CardBrowser = ({ cards, pendingCount }: { cards: CreditCard[]; pendingCoun
                     <CreditCardItem
                       key={card.name}
                       card={card}
-                      rank={aiResult?.isAiPowered && effectiveSort === 'relevance' ? index + 1 : undefined}
-                      aiReason={aiResult?.aiReasonByName[card.name]}
+                      rank={searchResult?.isAiPowered && effectiveSort === 'relevance' ? index + 1 : undefined}
+                      aiReason={searchResult?.aiReasonByName[card.name]}
                       netValue={netValueByName.get(card.name)}
                       bestFor={bestFor.get(card.name)}
                     />
