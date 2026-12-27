@@ -7,7 +7,7 @@ A smart credit card recommendation tool that helps you find the best card for yo
 ## Tech Stack
 
 - **Frontend** — React, TypeScript, Vite, Tailwind CSS, shadcn/ui
-- **Backend** — Firebase Firestore, Cloud Functions
+- **Data** — bundled per-bank JSON in `src/data/cards/`
 - **AI** — Gemini API for intelligent card ranking
 - **CI/CD** — GitHub Actions → GitHub Pages
 
@@ -24,7 +24,7 @@ npm run dev
 
 ## Firebase & AI Setup
 
-1. Create a Firebase project with Firestore and Cloud Functions enabled.
+1. Create a Firebase project with Firebase AI Logic enabled.
 2. Copy `.env.example` to `.env` and fill in your Firebase config:
    - `VITE_FIREBASE_API_KEY`
    - `VITE_FIREBASE_AUTH_DOMAIN`
@@ -32,17 +32,10 @@ npm run dev
    - `VITE_FIREBASE_STORAGE_BUCKET`
    - `VITE_FIREBASE_MESSAGING_SENDER_ID`
    - `VITE_FIREBASE_APP_ID`
-   - Optional: `VITE_FIREBASE_FUNCTIONS_REGION` (default `us-central1`)
-3. For AI ranking, set a Cloud Functions secret:
-   ```sh
-   cd functions && npm i
-   firebase functions:secrets:set GEMINI_API_KEY
-   npm run deploy
-   ```
 
-### Firestore Data Model
+### Card Data Model
 
-Collection: `cards`
+One JSON file per bank in `src/data/cards/`, each an array of:
 
 ```
 name: string
@@ -57,12 +50,11 @@ benefits: Array<{
   description?: string | null
   conditions?: string | null
 }>
-createdAt: serverTimestamp
 ```
 
 ### AI Ranking
 
-The client calls the `aiSuggestCards` Cloud Function with the user's query and loaded cards. If Gemini is unavailable, a heuristic fallback ranks cards by max matching benefit value.
+The client calls Gemini through Firebase AI Logic with the user's query and the loaded cards. If Gemini is unavailable, a heuristic fallback ranks cards by max matching benefit value.
 
 ## Scripts
 
@@ -72,7 +64,6 @@ The client calls the `aiSuggestCards` Cloud Function with the user's query and l
 | `npm run build` | Production build |
 | `npm run scrape:cards` | Scrape card data from configured sources |
 | `npm run add:card` | Add a new card by URL |
-| `npm run seed:cards` | Seed cards to Firestore |
 
 ## Deployment
 
