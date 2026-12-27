@@ -8,6 +8,7 @@ import BankLogo from '@/components/BankLogo';
 import { getCategoryIcon } from '@/lib/benefitUtils';
 import { Filter, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { FEE_STEP, feeCeilings } from '@/lib/fees';
+import { defaultFilters } from '@/lib/quickFilters';
 
 export interface CardFilters {
     banks: Bank[];
@@ -106,15 +107,7 @@ const CardFiltersPanel = ({ filters, onFiltersChange, totalCards, filteredCount,
         onFiltersChange({ ...filters, benefitCategories });
     };
 
-    const clearAll = () => {
-        onFiltersChange({
-            banks: [],
-            cardTypes: [],
-            joiningFeeRange: [0, maxJoiningFee],
-            annualFeeRange: [0, maxAnnualFee],
-            benefitCategories: [],
-        });
-    };
+    const clearAll = () => onFiltersChange(defaultFilters({ joining: maxJoiningFee, annual: maxAnnualFee }));
 
     const formatFee = (value: number) => {
         if (value >= 1000) return `₹${(value / 1000).toFixed(value % 1000 === 0 ? 0 : 1)}k`;
