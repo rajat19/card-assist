@@ -1,0 +1,526 @@
+[
+  {
+    "name": "HSBC Taj Credit Card",
+    "bankName": "HSBC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1.49,
+        "description": "Effective 1% of spend, points valued at ₹0.67 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 110000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 110000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/products/taj/",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hsbc-taj",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 110000,
+        "joining": 110000,
+        "forex": 3.5,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Live+ Card",
+    "bankName": "HSBC Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "1.5% cashback on most other spend, uncapped"
+      },
+      {
+        "category": "Dining",
+        "type": "cashback",
+        "value": 10,
+        "description": "10% cashback on dining, food delivery, groceries, shopping and utilities"
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 10,
+        "description": "10% cashback on dining, food delivery, groceries, shopping and utilities"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "cashback",
+        "value": 10,
+        "description": "10% cashback on dining, food delivery, groceries, shopping and utilities"
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 10,
+        "description": "10% cashback on dining, food delivery, groceries, shopping and utilities"
+      },
+      {
+        "category": "Telecom",
+        "type": "cashback",
+        "value": 10,
+        "description": "10% cashback on dining, food delivery, groceries, shopping and utilities"
+      },
+      {
+        "category": "Amazon",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Amazon, Flipkart and Myntra: 1.5% only (carved out of the 10% shopping category)"
+      },
+      {
+        "category": "Flipkart",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Amazon, Flipkart and Myntra: 1.5% only (carved out of the 10% shopping category)"
+      },
+      {
+        "category": "Myntra",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Amazon, Flipkart and Myntra: 1.5% only (carved out of the 10% shopping category)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 1.99,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 2,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 1,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/products/live-plus/",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hsbc/hsbc-live-plus.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 999,
+        "joining": 999,
+        "forex": 1.99,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 9
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Premier Credit Card",
+    "bankName": "HSBC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/products/premier/",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "RuPay Cashback Card",
+    "bankName": "HSBC Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 400
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 10,
+        "description": "Effective 10% of spend (CardAdvisor)",
+        "capPerMonthInr": 400
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/products/rupay-cashback-credit-card/",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hsbc-rupay-cashback",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RuPay Platinum Card",
+    "bankName": "HSBC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/products/rupay-platinum-credit-card/",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "TravelOne Credit Card",
+    "bankName": "HSBC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "All eligible spend: 2 points per Rs 100"
+      },
+      {
+        "category": "Flights",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Airlines and travel agencies: 2 extra points per Rs 100 (4 in total)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 800000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 6,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/products/travelone/",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/hsbc/hsbc-travelone.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hsbc-travelone",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 4999,
+        "joining": 4999,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 800000,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Visa Platinum Card",
+    "bankName": "HSBC Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/products/visa-platinum/",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "HSBC Premier World Mastercard",
+    "bankName": "HSBC Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Wallet Load",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 20000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 12000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0.99,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.hsbc.co.in/credit-cards/",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/hsbc-premier",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 6,
+        "annual": 20000,
+        "joining": 12000,
+        "forex": 0.99
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  }
+]

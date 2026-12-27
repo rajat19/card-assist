@@ -3,6 +3,9 @@
     "name": "IDFC FIRST Wealth Credit Card",
     "bankName": "IDFC First Bank",
     "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
     "description": "Premium LTF card with travel/dining privileges and low fees",
     "benefits": [
       {
@@ -34,12 +37,12 @@
       "cashWithdrawal": {
         "value": 0,
         "type": "percentage",
-        "description": "No cash advance fee (confirm)"
+        "description": "No fee on cash advance (open dataset)"
       },
       "forex": {
         "value": 0,
         "type": "percentage",
-        "description": "0% forex markup (confirm)"
+        "description": "No markup on foreign spends (open dataset)"
       },
       "fuelTransaction": {
         "value": 1,
@@ -47,14 +50,47 @@
         "description": "1% surcharge waiver (caps apply)"
       }
     },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹20,000 spend per month"
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": "Requires ₹20,000 spend per month"
+      }
+    },
     "link": "https://www.idfcfirstbank.com/credit-card/wealth",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/idfc-first/idfc-first-wealth.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "forex": 0,
+        "cashWithdrawal": 0
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "IDFC FIRST WOW Credit Card",
     "bankName": "IDFC First Bank",
     "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
     "description": "Secured entry card; rewards on everyday categories",
     "benefits": [
       {
@@ -90,7 +126,8 @@
       },
       "forex": {
         "value": 0,
-        "type": "percentage"
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
       },
       "fuelTransaction": {
         "value": 1,
@@ -100,6 +137,2333 @@
     },
     "link": "https://www.idfcfirstbank.com/credit-card/wow",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-wow",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "forex": 0
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "7 Smart Tips TO Increase Your Credit Card Limit",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/7-smart-tips-to-increase-your-credit-card-limit",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "ADD ON Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/add-on-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Business Max Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/business-max-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Business Multiplier Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/business-multiplier-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "contactless credit cards",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/credit-card-contactless-transaction",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Credit Card Against Fixed Deposits",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/credit-card-against-fixed-deposits",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Credit Card Balance Transfer",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/credit-card-balance-transfer",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Credit Card Over Limit Facility",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/credit-card-over-limit-facility",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Diamond Reserve Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 600000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹20,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": "Requires ₹20,000 spend (unspecified)"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/diamond-reserve-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-diamond-reserve",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 3000,
+        "joining": 3000,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 600000,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "First Select VS First Wealth Credit Card Comparison",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/first-select-vs-first-wealth-credit-card-comparison",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "FIRSTPrivateCreditCard",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/FIRSTPrivateCreditCard",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Hello Cashback Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 1500
+      },
+      {
+        "category": "Online Shopping",
+        "type": "cashback",
+        "value": 3,
+        "description": "Effective 3% of spend (CardAdvisor)",
+        "capPerMonthInr": 1000
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 1500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/hello-cashback-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-hello-cashback",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "how credit card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/how-credit-card-works",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Hpcl Power Fuel Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/hpcl-power-fuel-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "IndiGo IDFC FIRST Dual Card Travel Lifestyle ₹4,999",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/indigo-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "LIC Classic & LIC Select Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/lic-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Lounge Access Credit Cards",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/lounge-access-cards",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Luxury Lifestyle WHY Metal Credit Card ARE Worth THE Hype",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/luxury-lifestyle-why-metal-credit-card-are-worth-the-hype",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Metal Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/metal-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Micro Enterprise Credit card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/micro-enterprise-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Purchase Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/purchase-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Quantum+ Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Insurance",
+        "type": "cashback",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Online Shopping",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Rent",
+        "type": "cashback",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Wallet Load",
+        "type": "cashback",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/quantum-plus-credit-card",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-quantum-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 0,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Secured Rupay Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/secured-rupay-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Steps to follow if your Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/steps-to-take-when-credit-card-is-lost",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Swyp EMI Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/swyp-emi-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "What is Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/finfirst-blogs/credit-card/key-factors-for-credit-card-cash-withdrawal",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "WOW Black Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2.68,
+        "description": "Effective 0.67% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 2.68,
+        "description": "Effective 0.67% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 750,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 750,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹20,000 spend (previous month)"
+      }
+    },
+    "link": "https://www.idfcfirstbank.com/credit-card/wow-black-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-wow-black",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 750,
+        "joining": 750,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 150000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Millennia Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "perInr": 200,
+        "description": "3X: 3 Reward Points per ₹200 on all other eligible spend"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "perInr": 200,
+        "description": "1X: 1 Reward Point per ₹200 on utilities, insurance, railways and FASTag"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "perInr": 200,
+        "description": "1X: 1 Reward Point per ₹200 on utilities, insurance, railways and FASTag"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No fee on cash advance (open dataset)"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card/millennia",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/idfc-first/idfc-first-millennia.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-millennia",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 0,
+        "joining": 0,
+        "forex": 0,
+        "cashWithdrawal": 0
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Select Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "perInr": 200,
+        "description": "3X: 3 Reward Points per ₹200 on all other eligible spend"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "perInr": 200,
+        "description": "1X: 1 Reward Point per ₹200 on utilities, insurance, railways and FASTag"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "perInr": 200,
+        "description": "1X: 1 Reward Point per ₹200 on utilities, insurance, railways and FASTag"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No fee on cash advance (open dataset)"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹20,000 spend per month"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card/select",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/idfc-first/idfc-first-select.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 0,
+        "joining": 0,
+        "forex": 0,
+        "cashWithdrawal": 0
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Ashva Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3.32,
+        "description": "Effective 0.83% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 1.32,
+        "description": "Effective 0.33% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Wallet Load",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": "Requires ₹20,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": "Requires ₹20,000 spend (unspecified)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-ashva",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 7,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Digital RuPay Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.52,
+        "description": "Effective 0.13% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.52,
+        "description": "Effective 0.13% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.52,
+        "description": "Effective 0.13% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-digital-rupay",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 199,
+        "joining": 199,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST EA₹N Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-earn",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 499,
+        "joining": 499,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Classic Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1.52,
+        "description": "Effective 0.38% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.52,
+        "description": "Effective 0.13% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.52,
+        "description": "Effective 0.13% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-first-classic",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 5,
+        "annual": 0,
+        "joining": 0,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Private Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 6.68,
+        "description": "Effective 1.67% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 3.32,
+        "description": "Effective 0.83% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Wallet Load",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 25000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 50000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-first-private",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 7,
+        "annual": 25000,
+        "joining": 50000,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Gaj Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3.32,
+        "description": "Effective 0.83% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Wallet Load",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 12500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 12500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "international": {
+        "quantity": 16,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-gaj",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 7,
+        "annual": 12500,
+        "joining": 12500,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST HPCL Power+ Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 20,
+        "description": "Effective 5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 20,
+        "description": "Effective 5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹20,000 spend (unspecified)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-hpcl-power",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 499,
+        "joining": 499,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndiGo IDFC FIRST Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 3,
+        "description": "Effective 1.26% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.21% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Fuel",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.21% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.21% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 0.42% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.21% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.21% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Wallet Load",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.21% of spend, points valued at ₹0.42 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-indigo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 8,
+        "annual": 4999,
+        "joining": 4999,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "LIC Classic Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2.4,
+        "description": "Effective 0.6% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 2.4,
+        "description": "Effective 0.6% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 2.4,
+        "description": "Effective 0.6% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 2.4,
+        "description": "Effective 0.6% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹20,000 spend (previous month)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-lic-classic",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 0,
+        "joining": 0,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "LIC Select Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹20,000 spend (previous month)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-lic-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 0,
+        "joining": 0,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Mayura Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3.32,
+        "description": "Effective 0.83% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 3.32,
+        "description": "Effective 0.83% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.68,
+        "description": "Effective 0.17% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Wallet Load",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 5999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": "Requires ₹20,000 spend (previous month)"
+      },
+      "international": {
+        "quantity": 16,
+        "precondition": "Requires ₹20,000 spend (previous month)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-mayura",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 7,
+        "annual": 5999,
+        "joining": 5999,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST Power Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1.32,
+        "description": "Effective 0.33% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-power",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 199,
+        "joining": 199,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 50000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IDFC FIRST SWYP Credit Card",
+    "bankName": "IDFC First Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.idfcfirst.bank.in/credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/idfc-swyp",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 499,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   }
 ]

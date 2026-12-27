@@ -1,13 +1,33 @@
 name: Update Card Data
 
 on:
-  # Cron disabled for now — uncomment when ready for automated runs
-  # schedule:
-  #   - cron: '0 6 * * 1'  # Every Monday at 6 AM UTC
+  schedule:
+    # Weekly, Monday 06:00 UTC. Card fees and rates move often enough that
+    # month-old data misleads people.
+    - cron: '0 6 * * 1'
   workflow_dispatch:
     inputs:
       bank_filter:
-        description: 'Bank slug to scrape (empty = all). Available: axis, hdfc, icici, idfc-first, federal, indusind, rbl, sbi, yes'
+        description: 'Bank slug to scrape (empty = all). axis, hdfc, icici, idfc-first, federal, indusind, rbl, sbi, yes, au, hsbc, kotak, bank-of-baroda'
+        required: false
+        type: string
+      discover:
+        description: 'Also look for cards we do not have yet, before scraping'
+        required: false
+        type: boolean
+        default: false
+      open_data:
+        description: 'Import CardAdvisor + india-credit-card-benefits (CC BY 4.0) before scraping. Always on for the weekly run'
+        required: false
+        type: boolean
+        default: true
+      pending_only:
+        description: 'Only fill in previously discovered stubs'
+        required: false
+        type: boolean
+        default: false
+      limit:
+        description: 'Max cards to scrape per bank (blank = no limit)'
         required: false
         type: string
 
@@ -29,41 +49,93 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Install Playwright Chromium
         run: npx playwright install chromium --with-deps
+
+      # Open datasets (no API key). Runs first so the scraper's bank-sourced values are the
+      # last word, and conflicts with bank data land in the review report, not in the files.
+      - name: Import open data
+        id: open_data
+        if: github.event_name == 'schedule' || inputs.open_data
+        run: npm run import:open-data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload open-data review report
+        if: always() && steps.open_data.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-data-review
+          path: reports/open-data-review.md
+          if-no-files-found: ignore
+
+      # Discovery needs no API key — it only reads each bank's card index.
+      - name: Discover new cards
+        if: inputs.discover
+        env:
+          BANK_FILTER: ${{ inputs.bank_filter }}
+        run: |
+          ARGS=""
+          if [ -n "$BANK_FILTER" ]; then
+            ARGS="--bank=$BANK_FILTER"
+          fi
+          npm run discover:cards -- $ARGS
 
       - name: Run scraper
         id: scrape
         run: |
           ARGS=""
-          if [ -n "${{ inputs.bank_filter }}" ]; then
-            ARGS="--bank=${{ inputs.bank_filter }}"
+          if [ -n "$BANK_FILTER" ]; then
+            ARGS="$ARGS --bank=$BANK_FILTER"
+          fi
+          if [ "$PENDING_ONLY" = "true" ]; then
+            ARGS="$ARGS --pending-only"
+          fi
+          if [ -n "$LIMIT" ]; then
+            ARGS="$ARGS --limit=$LIMIT"
           fi
           npx tsx scripts/scrape-cards.ts $ARGS
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BANK_FILTER: ${{ inputs.bank_filter }}
+          PENDING_ONLY: ${{ inputs.pending_only }}
+          LIMIT: ${{ inputs.limit }}
+
+      # Fold category synonyms and unstated zeros before review, so the PR diff
+      # is the real change rather than formatting noise.
+      - name: Normalise
+        run: npm run normalize:cards
+
+      - name: Validate
+        id: validate
+        continue-on-error: true
+        run: npm run validate:cards
 
       - name: Create Pull Request
-        if: steps.scrape.outputs.cards_changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: 'chore: update card data [automated scrape]'
-          title: "🔄 Card data update — ${{ github.event.inputs.bank_filter || 'all banks' }}"
+          title: "🔄 Card data update — ${{ inputs.bank_filter || 'all banks' }}"
           body: |
             ## Automated Card Data Scrape
 
             **Triggered by:** ${{ github.actor }}
-            **Bank filter:** ${{ github.event.inputs.bank_filter || 'all banks' }}
-            **Date:** ${{ github.event.repository.updated_at }}
+            **Bank filter:** ${{ inputs.bank_filter || 'all banks' }}
+            **Validation:** ${{ steps.validate.outcome == 'success' && '✅ passed' || '❌ failed — see the Validate step log' }}
+
+            **Open data import:** ${{ steps.open_data.outputs.summary || 'not run' }} (conflicts with bank data are kept as-is — see the `open-data-review` artifact)
 
             ### Changes
             ${{ steps.scrape.outputs.change_summary }}
 
             ---
-            > Review the JSON file diffs below to verify the scraped data is correct.
+            **Review checklist**
+            - [ ] Fees match the bank page — a `null` means "not published", never "free"
+            - [ ] Reward `value` units are right: percent for cashback, points per ₹100 for reward_points
+            - [ ] Any card promoted from `pending` to `published` is a real product, not a category page
           branch: auto/update-cards
           labels: data-update
           delete-branch: true

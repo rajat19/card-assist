@@ -3,6 +3,9 @@
     "name": "IndusInd Legend Credit Card",
     "bankName": "IndusInd Bank",
     "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
     "description": "Premium lifestyle card with dining and travel privileges",
     "benefits": [
       {
@@ -24,8 +27,7 @@
     "feesAndCharges": {
       "annual": {
         "value": 0,
-        "type": "fixed",
-        "description": "No annual; one-time joining fee (confirm)"
+        "type": "fixed"
       },
       "joining": {
         "value": 9999,
@@ -48,6 +50,2289 @@
     },
     "link": "https://www.indusind.com/in/en/personal/cards/credit-card/legend-credit-card.html",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/indusind/indusind-legend.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 2,
+        "conflicts": [
+          "joining",
+          "forex"
+        ]
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndusInd Bank Avios Visa Infinite Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "miles",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "miles",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-avios",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 5000,
+        "joining": 10000,
+        "forex": 3.5,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Celesta Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "American Express"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.75% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 2.25% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 25000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/celesta-credit-card.html",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-celesta",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 5000,
+        "joining": 25000,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Club Vistara IndusInd Bank Explorer Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/club-vistara-indusInd-bank-explorer-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "CRED IndusInd Bank RuPay Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "1 CRED Reward Point per ₹100 on other eligible spend, including international",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Flights",
+        "type": "reward_points",
+        "value": 1,
+        "description": "1 point per ₹100 on travel and gift cards bought outside CRED",
+        "minTxnInr": 100
+      },
+      {
+        "category": "Hotels",
+        "type": "reward_points",
+        "value": 1,
+        "description": "1 point per ₹100 on travel and gift cards bought outside CRED",
+        "minTxnInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹300)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/CRED-IndusInd-Bank-ruPay-credit-card.html",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/indusind/indusind-cred.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 499,
+        "joining": 0,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Crest Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.75% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 2.51,
+        "description": "Effective 1.88% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 75000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹5,00,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/crest-credit-card.html",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-crest",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 10000,
+        "joining": 75000,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Duo Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/duo-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "EazyDiner Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "description": "All other spend: 4 points per ₹100"
+      },
+      {
+        "category": "Hotels",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Hotel and travel bookings, shopping and entertainment: 10 points per ₹100"
+      },
+      {
+        "category": "Flights",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Hotel and travel bookings, shopping and entertainment: 10 points per ₹100"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Hotel and travel bookings, shopping and entertainment: 10 points per ₹100"
+      },
+      {
+        "category": "Entertainment",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Hotel and travel bookings, shopping and entertainment: 10 points per ₹100"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹300)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-credit-card.html",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/indusind/indusind-eazydiner.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "EazyDiner Platinum Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.4% of spend, points valued at ₹0.2 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.14% of spend, points valued at ₹0.2 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.14% of spend, points valued at ₹0.2 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.14% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-platinum-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-eazydiner-platinum",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "ePay Amex Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "entry",
+    "networks": [
+      "American Express"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.35% of spend, points valued at ₹0.35 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/epay-amex-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-epay-amex",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Iconia Amex Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/iconia-amex-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Iconia Visa Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/iconia-visa-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Indulge Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 75000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 1.8,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 24,
+        "precondition": "Requires ₹5,00,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 16,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/indulge-credit-card.html",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-indulge",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 10000,
+        "joining": 75000,
+        "forex": 1.8,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Indus Solitaire Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.35% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.35% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.35% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.35% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 30000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": "Requires ₹5,00,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 16,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/solitaire-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-solitaire",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 10000,
+        "joining": 30000,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndusInd Bank Jio-bp Mobility+ Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/jio-bp-mobility-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-jio-bp",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 499,
+        "forex": 3.5,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndusInd Platinum RuPay Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "InterMiles Odyssey Amex Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/intermiles-odyssey-amex-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "InterMiles Odyssey Visa Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/intermiles-odyssey-visa-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "InterMiles Voyage Amex Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/intermiles-voyage-amex-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Intermiles Voyage Visa Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/intermiles-voyage-visa-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Nexxt Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.67,
+        "description": "Effective 0.5% of spend, points valued at ₹0.75 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/nexxt-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-nexxt",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 10000,
+        "forex": 3.5,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Pinnacle Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.75% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 2.51,
+        "description": "Effective 1.88% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.75% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 1.51,
+        "description": "Effective 1.13% of spend, points valued at ₹0.75 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.71,
+        "description": "Effective 0.53% of spend, points valued at ₹0.75 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 15000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹1,50,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pinnacle-world-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-pinnacle",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 15000,
+        "forex": 3.5,
+        "benefits": 7
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Pioneer Heritage Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 2.5,
+        "description": "Effective 2.5% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 25000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 100000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/pioneer-heritage-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-pioneer-heritage",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 25000,
+        "joining": 100000,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Pioneer Legacy Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1.29,
+        "description": "Effective 1.29% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 50000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 1.8,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹1,50,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/pioneer-legacy-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-pioneer-legacy",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 50000,
+        "forex": 1.8,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Platinum Aura Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-aura-visa-and-mastercard-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Aura Edge Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-aura-edge-visa-and-mastercard-credit-card-easy-credit.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Aura Edge Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-aura-edge-credit-card-for-government-employees.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Aura Edge Visa/ Master Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-aura-edge-visa-and-mastercard-credit-card-easy-credit.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Master Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-master-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum RuPay Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Select Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-select-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Visa Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-visa-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Poonawalla Fincorp IndusInd Bank eLITE RuPay Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/poonawalla-platinum-rupay-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Samman Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 75000
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/samman-credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-samman",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 199,
+        "joining": 0,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 75000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Signature Visa Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.com/in/en/personal/cards/credit-card/signature-visa-credit-card.html",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "IndusInd Bank Tiger Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "All eligible spend: 1 point per ₹100, multiplied 2x, 4x and 6x as card-year spend grows"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Utilities, insurance, government, education and real estate / rent: 1 point per ₹100 with no slab multiplier"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Utilities, insurance, government, education and real estate / rent: 1 point per ₹100 with no slab multiplier"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Utilities, insurance, government, education and real estate / rent: 1 point per ₹100 with no slab multiplier"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Utilities, insurance, government, education and real estate / rent: 1 point per ₹100 with no slab multiplier"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹300)"
+      },
+      "forex": {
+        "value": 1.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/indusind/indusind-tiger.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-tiger",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 1.5,
+        "cashWithdrawal": 2.5,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "CRED Sovereign Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
+    "updatedAt": "2026-10-24",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/cred-sovereign",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "placeholderLink": true
+    },
+    "status": "pending"
+  },
+  {
+    "name": "IndusInd Bank Cashin Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Online Shopping",
+        "type": "cashback",
+        "value": 5,
+        "description": "Effective 5% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 250000
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-cashin",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 250000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndusInd Bank Cashin Plus Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 1000
+      },
+      {
+        "category": "Online Shopping",
+        "type": "cashback",
+        "value": 5,
+        "description": "Effective 5% of spend (CardAdvisor)",
+        "capPerMonthInr": 1000
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 500000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹2,00,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-cashin-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 500000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndusInd Bank EazyDiner Signature Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 0.4,
+        "description": "Effective 0.4% of spend (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-eazydiner",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndusInd Bank Pioneer Private Credit Card",
+    "bankName": "IndusInd Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 3% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Education",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 0.7,
+        "description": "Effective 0.7% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 25000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "link": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/indusind-pioneer-private",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 5,
+        "annual": 25000,
+        "joining": 0,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   }
 ]

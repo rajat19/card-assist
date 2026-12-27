@@ -1,0 +1,1886 @@
+[
+  {
+    "name": "Altura Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 50
+      },
+      {
+        "category": "Groceries",
+        "type": "cashback",
+        "value": 2,
+        "description": "Effective 2% of spend (CardAdvisor)",
+        "capPerMonthInr": 50
+      },
+      {
+        "category": "Utilities",
+        "type": "cashback",
+        "value": 2,
+        "description": "Effective 2% of spend (CardAdvisor)",
+        "capPerMonthInr": 50
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 40000
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/altura-credit-card",
+    "updatedAt": "2026-12-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-altura",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 199,
+        "joining": 199,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 40000,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Altura Plus Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 100
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 80000
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/altura-plus-credit-card",
+    "updatedAt": "2026-12-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-altura-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 80000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Ananta Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/ananta-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-ananta",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2000,
+        "joining": 2000,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 300000,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "AU CA Metal Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/ca-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "AU CS Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 8,
+        "description": "Effective 2% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 8,
+        "description": "Effective 2% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 1.99,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (unspecified)"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/au-cs-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-cs",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 1.99,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "AU Spont Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 299,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 299,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/au-spont-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-spont",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 299,
+        "joining": 299,
+        "forex": 3.49,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "AU Zaggle Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/au-zaggle-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Cheq AU Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 2.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 2.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 2.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 2.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/cheq-au-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/cheq-au",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.49,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "ixigo AU Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2.52,
+        "description": "Effective 0.63% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 1,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-ixigo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 0,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Kosmo Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/kosmo-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-kosmo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.49,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Laksya Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/laksya-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-laksya",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "LIT Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/lit-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-lit",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.49,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Nomo Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 199,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 0.99,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/nomo-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-nomo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 199,
+        "forex": 0.99,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Paytm AU Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 12,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/paytm-au-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-paytm",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.49,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Prathama Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 100,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 100,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 75000
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/prathama-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-prathama",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 100,
+        "joining": 100,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 75000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Tejas Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Zomato",
+        "type": "cashback",
+        "value": 10,
+        "description": "Effective 10% of spend (CardAdvisor)",
+        "capPerMonthInr": 50
+      },
+      {
+        "category": "Amazon",
+        "type": "cashback",
+        "value": 10,
+        "description": "Effective 10% of spend (CardAdvisor)",
+        "capPerMonthInr": 50
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/tejas-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-tejas",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 150000,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Vetta Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/vetta-credit-card",
+    "updatedAt": "2026-12-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-vetta",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2999,
+        "joining": 2999,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 150000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Xcite Ace Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 2,
+        "description": "Effective 2% of spend (CardAdvisor)",
+        "capPerMonthInr": 600
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 749,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 749,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/swipeup-program/xcite-ace-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-xcite-ace",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 749,
+        "joining": 749,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Xcite Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 0.75% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 15,
+        "description": "Effective 3.75% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 15,
+        "description": "Effective 3.75% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 249,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 249,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/swipeup-program/xcite-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-xcite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 249,
+        "joining": 249,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Xcite Ultra Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 12,
+        "description": "Effective 3% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 8,
+        "description": "Effective 2% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 749,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 749,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/swipeup-program/xcite-ultra-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-xcite-ultra",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 749,
+        "joining": 749,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Zenith Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 0.75% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 7999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 7999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 500000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.au.bank.in/personal-banking/credit-cards/zenith-credit-card",
+    "updatedAt": "2026-12-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-zenith",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 7999,
+        "joining": 7999,
+        "forex": 3.49,
+        "annualFeeWaiver.minAnnualSpendInr": 500000,
+        "benefits": 6
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "AU CA Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 8,
+        "description": "Effective 2% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 8,
+        "description": "Effective 2% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 1.99,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (unspecified)"
+      }
+    },
+    "link": "https://www.aubank.in/personal-banking/credit-cards",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-ca",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 5,
+        "annual": 0,
+        "joining": 0,
+        "forex": 1.99
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "AU InstaPay Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 100
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.49,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.aubank.in/personal-banking/credit-cards",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-instapay",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.49
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "AU Traverse Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0.99,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 600000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.aubank.in/personal-banking/credit-cards",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-traverse",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 4999,
+        "joining": 4999,
+        "forex": 0.99,
+        "annualFeeWaiver.minAnnualSpendInr": 600000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "AU Zenith Plus Credit Card",
+    "bankName": "AU Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 1% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 4999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 800000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 16,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.aubank.in/personal-banking/credit-cards",
+    "updatedAt": "2026-12-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/au-zenith-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 4999,
+        "joining": 4999,
+        "forex": 0,
+        "annualFeeWaiver.minAnnualSpendInr": 800000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  }
+]

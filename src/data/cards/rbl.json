@@ -3,6 +3,9 @@
     "name": "RBL Bank ShopRite Credit Card",
     "bankName": "RBL Bank",
     "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
     "description": "Value card with grocery benefits and fuel surcharge waiver",
     "benefits": [
       {
@@ -45,10 +48,1857 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
       }
     },
     "link": "https://www.rblbank.com/personal-banking/cards/credit-cards/shoprite-credit-card",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-shoprite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Cookies Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.2% of spend, points valued at ₹0.2 (CardAdvisor)"
+      },
+      {
+        "category": "Zomato",
+        "type": "cashback",
+        "value": 10,
+        "description": "Effective 10% of spend (CardAdvisor)",
+        "capPerMonthInr": 900
+      },
+      {
+        "category": "Myntra",
+        "type": "cashback",
+        "value": 10,
+        "description": "Effective 10% of spend (CardAdvisor)",
+        "capPerMonthInr": 900
+      },
+      {
+        "category": "Uber",
+        "type": "cashback",
+        "value": 10,
+        "description": "Effective 10% of spend (CardAdvisor)",
+        "capPerMonthInr": 900
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1200,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 60000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards/cookies-credit-card",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-cookies",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1200,
+        "joining": 0,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 60000,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Icon Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 20,
+        "description": "Effective 5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹35,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards/icon-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-icon",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 5000,
+        "joining": 5000,
+        "forex": 3.5,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Platinum Maxima Plus Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Entertainment",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹35,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards/platinum-maxima-plus-credit-card",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-platinum-maxima",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2500,
+        "joining": 2500,
+        "forex": 3.5,
+        "benefits": 5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Apex Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹35,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-apex",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank BankBazaar SaveMax Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-bankbazaar-savemax",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank BankBazaar SaveMax Pro Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Fuel",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-bankbazaar-savemax-pro",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Binge Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 12,
+        "description": "Effective 3% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 999,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-binge",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 999,
+        "joining": 999,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Blockbuster Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-blockbuster",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 3000,
+        "joining": 3000,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank DMI Finance Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-dmi-finance",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank IndianOil Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 175000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-indianoil",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 175000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank IndianOil XTRA Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 1% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 275000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-indianoil-xtra",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 1500,
+        "joining": 1500,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 275000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank IRCTC Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.5,
+        "description": "Effective 0.5% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-irctc",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Lumière Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 50000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 50000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-lumiere",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 50000,
+        "joining": 50000,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Nova Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 12500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 12500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 12,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-nova",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 12500,
+        "joining": 12500,
+        "forex": 2,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Paisabazaar Duet Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-paisabazaar-duet",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Paisabazaar Duet Plus Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)",
+        "capPerMonthInr": 300
+      },
+      {
+        "category": "Dining",
+        "type": "cashback",
+        "value": 2.5,
+        "description": "Effective 2.5% of spend (CardAdvisor)",
+        "capPerMonthInr": 200
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 400000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-paisabazaar-duet-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 400000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Patanjali Swarn Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-patanjali-swarn",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 1499,
+        "joining": 1499,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Patanjali Vishisht Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-patanjali-vishisht",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Play Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-play",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "pending"
+  },
+  {
+    "name": "RBL Bank SalarySe UP Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.2% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-salaryse-up",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Shoppers Stop Black Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 10000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-shoppers-stop-black",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 10000,
+        "joining": 10000,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Shoppers Stop Gold Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-shoppers-stop-gold",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank Shoppers Stop Platinum Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 1% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-shoppers-stop-platinum",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 5000,
+        "joining": 5000,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank TVS Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "entry",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Online Shopping",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-02",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-tvs-credit",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank TVS Gold Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (same quarter)"
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-tvs-credit-gold",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 1500,
+        "joining": 1500,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank World Safari Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.5% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹35,000 spend (unspecified)"
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-12-12",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-world-safari",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 3000,
+        "joining": 3000,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "RBL Bank World Safari Lite Credit Card",
+    "bankName": "RBL Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "Travel",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (unspecified)"
+      }
+    },
+    "link": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/rbl-world-safari-lite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   }
 ]

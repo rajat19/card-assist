@@ -8,10 +8,18 @@
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
-    "lint": "eslint .",
     "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:cards": "tsx scripts/validate-cards.ts",
+    "normalize:cards": "tsx scripts/normalize-cards.ts",
+    "discover:cards": "tsx scripts/discover-cards.ts",
+    "import:open-data": "tsx scripts/import-open-data.ts",
     "scrape:cards": "node --env-file=.env --import=tsx scripts/scrape-cards.ts",
     "add:card": "node --env-file=.env --import=tsx scripts/add-card.ts",
+    "check": "npm run typecheck && npm run lint && npm run validate:cards && npm run test",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
@@ -89,6 +97,7 @@
     "tsx": "^4.20.5",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "vitest": "^2.1.9"
   }
 }

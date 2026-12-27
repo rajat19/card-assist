@@ -1,8 +1,10 @@
 import { Bank } from '@/types/creditcard';
 
+import auBank from '@/assets/bank-icons/au-bank.png';
 import axisBank from '@/assets/bank-icons/axis-bank.png';
 import federalBank from '@/assets/bank-icons/federal-bank.png';
 import hdfcBank from '@/assets/bank-icons/hdfc-bank.png';
+import hsbcBank from '@/assets/bank-icons/hsbc-bank.png';
 import iciciBank from '@/assets/bank-icons/icici-bank.png';
 import idfcFirstBank from '@/assets/bank-icons/idfc-first-bank.png';
 import indusindBank from '@/assets/bank-icons/indusind-bank.png';
@@ -11,9 +13,11 @@ import sbiBank from '@/assets/bank-icons/sbi-bank.png';
 import yesBank from '@/assets/bank-icons/yes-bank.png';
 
 const BANK_ICONS: Record<string, string> = {
+    [Bank.AU_BANK]: auBank,
     [Bank.AXIS_BANK]: axisBank,
     [Bank.FEDERAL_BANK]: federalBank,
     [Bank.HDFC_BANK]: hdfcBank,
+    [Bank.HSBC_BANK]: hsbcBank,
     [Bank.ICICI_BANK]: iciciBank,
     [Bank.IDFC_FIRST_BANK]: idfcFirstBank,
     [Bank.INDUSIND_BANK]: indusindBank,

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CardAssist</title>
+    <!-- GitHub Pages has no server-side rewrite, so a deep link like
+         /card-assist/some/route returns this file. Stash the requested URL and
+         bounce to the app entry point, which restores it. -->
+    <script>
+      (function () {
+        sessionStorage.setItem('card-assist:redirect', location.href);
+        var base = location.pathname.indexOf('/card-assist/') === 0 ? '/card-assist/' : '/';
+        location.replace(base);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting…</p>
+  </body>
+</html>

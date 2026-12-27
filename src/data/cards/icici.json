@@ -3,6 +3,9 @@
     "name": "ICICI Bank Coral Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
     "description": "RuPay network card with rewards on everyday categories",
     "benefits": [
       {
@@ -43,16 +46,47 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver (caps apply)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹75,000 spend (previous quarter)"
       }
     },
     "link": "https://www.icicibank.com/personal-banking/cards/credit-card/rupay-credit-card",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-coral",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Amazon Pay ICICI Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "Best for Amazon shopping with Prime/non-Prime benefits",
     "benefits": [
       {
@@ -101,12 +135,34 @@
     },
     "link": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card/benefits-features",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/icici/icici-amazon-pay.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": [
+          "forex"
+        ]
+      }
+    },
+    "status": "published"
   },
   {
     "name": "ICICI Bank Platinum Chip Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
     "description": "Entry card with basic rewards and EMV chip security",
     "benefits": [
       {
@@ -128,8 +184,7 @@
     "feesAndCharges": {
       "annual": {
         "value": 0,
-        "type": "fixed",
-        "description": "Often LTF; verify variant"
+        "type": "fixed"
       },
       "joining": {
         "value": 0,
@@ -152,12 +207,37 @@
     },
     "link": "https://www.icicibank.com/personal-banking/cards/credit-card/platinum-chip",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-platinum",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "ICICI Bank Sapphiro Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "regular",
+    "networks": [
+      "Mastercard",
+      "American Express",
+      "Visa",
+      "RuPay"
+    ],
     "description": "Premium travel and lifestyle card with airport lounge access",
     "benefits": [
       {
@@ -198,16 +278,57 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver (caps apply)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 600000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": "Requires ₹75,000 spend per quarter"
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
       }
     },
     "link": "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-credit-card/key-privileges?ITM=nli_cms_CC_choosecard_sapphiro_ccindex_knowmorebtn",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/icici/icici-sapphiro.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-sapphiro",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 600000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Rubyx Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
     "description": "Credit card offering high-end lifestyle perks including welcome vouchers, lounge access, golf rounds, and movie discounts.",
     "benefits": [
       {
@@ -236,7 +357,7 @@
       },
       {
         "category": "Entertainment",
-        "type": "cashback",
+        "type": "discount",
         "value": 25,
         "description": "25% off up to ₹150 on movie tickets on BookMyShow and INOX, twice a month"
       },
@@ -265,6 +386,28 @@
         "description": "1 reward point per ₹100 on Insurance Spend"
       }
     ],
+    "perks": [
+      {
+        "category": "Online Shopping",
+        "title": "EazyDiner Prime",
+        "description": "Welcome Vouchers worth over ₹5,000 from Tata CLiQ, Tata Croma, EazyDiner, EaseMyTrip and more"
+      },
+      {
+        "category": "Insurance",
+        "title": "Insurance Cover",
+        "description": "Air Accident Insurance cover up to ₹1 crore"
+      },
+      {
+        "category": "General",
+        "title": "Spend Based Rewards",
+        "description": "3,000 Reward Points on ₹3 lakh spend & 1,500 for every additional ₹1 lakh spend (up to 15,000 reward points per year)"
+      },
+      {
+        "category": "Insurance",
+        "title": "Insurance Cover",
+        "description": "Personal Accident Insurance Cover of ₹2 lakh (Rupay Variant)"
+      }
+    ],
     "feesAndCharges": {
       "annual": {
         "value": 2000,
@@ -289,42 +432,50 @@
         "value": 1,
         "type": "percentage",
         "description": "surcharge (waived on transactions ₹400–₹4,000)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000,
+        "description": "+ GST (waived on spend over ₹3 lakh for the next year)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹75,000 spend (previous quarter)"
       }
     },
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card",
     "updatedAt": "2026-03-04",
     "dataSource": "scraped",
-    "perks": [
-      {
-        "category": "Online Shopping",
-        "title": "EazyDiner Prime",
-        "description": "Welcome Vouchers worth over ₹5,000 from Tata CLiQ, Tata Croma, EazyDiner, EaseMyTrip and more"
-      },
-      {
-        "category": "Insurance",
-        "title": "Insurance Cover",
-        "description": "Air Accident Insurance cover up to ₹1 crore"
-      },
-      {
-        "category": "General",
-        "title": "Spend Based Rewards",
-        "description": "3,000 Reward Points on ₹3 lakh spend & 1,500 for every additional ₹1 lakh spend (up to 15,000 reward points per year)"
-      },
-      {
-        "category": "Insurance",
-        "title": "Insurance Cover",
-        "description": "Personal Accident Insurance Cover of ₹2 lakh (Rupay Variant)"
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-rubyx",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
       }
-    ]
+    },
+    "status": "published"
   },
   {
     "name": "Times Black ICICI Bank Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
     "description": "Unparalleled Privileges for a Life of Luxury, offering exclusive lifestyle benefits, travel perks, and accelerated rewards.",
     "benefits": [
       {
-        "category": "International Spend",
+        "category": "International",
         "type": "reward_points",
         "value": 2.5
       },
@@ -365,47 +516,76 @@
         "value": 1,
         "type": "percentage",
         "description": "1% fuel surcharge, typically waived"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 2500000,
+        "description": "Plus GST. Waived on spends over ₹25 lakh for the next year."
       }
     },
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
     "updatedAt": "2026-03-04",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-times-black",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Emeralde Private Metal Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
     "description": "Outstanding luxury rewards with unlimited lounge and golf access",
     "benefits": [
       {
         "category": "General",
         "type": "reward_points",
         "value": 6,
-        "description": "On every ₹200 spent on retail"
+        "description": "On every ₹200 spent on retail",
+        "perInr": 200
       },
       {
-        "category": "Grocery",
+        "category": "Groceries",
         "type": "reward_points",
         "value": 6,
-        "description": "On every ₹200 spent, max 1,000 Reward Points per category per statement cycle"
+        "description": "On every ₹200 spent, max 1,000 Reward Points per category per statement cycle",
+        "perInr": 200
       },
       {
         "category": "Utilities",
         "type": "reward_points",
         "value": 6,
-        "description": "On every ₹200 spent, max 1,000 Reward Points per category per statement cycle"
+        "description": "On every ₹200 spent, max 1,000 Reward Points per category per statement cycle",
+        "perInr": 200
       },
       {
         "category": "Education",
         "type": "reward_points",
         "value": 6,
-        "description": "On every ₹200 spent, max 1,000 Reward Points per category per statement cycle"
+        "description": "On every ₹200 spent, max 1,000 Reward Points per category per statement cycle",
+        "perInr": 200
       },
       {
         "category": "Insurance",
         "type": "reward_points",
         "value": 6,
-        "description": "On every ₹200 spent, max 5,000 Reward Points per category per statement cycle"
+        "description": "On every ₹200 spent, max 5,000 Reward Points per category per statement cycle",
+        "perInr": 200
       },
       {
         "category": "Fuel",
@@ -438,11 +618,34 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge (waived for cardholder)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000,
+        "description": "GST extra; waived on spends over ₹10 lakh for next year"
       }
     },
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
     "updatedAt": "2026-03-04",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/icici/icici-emeralde-private-metal.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": [
+          "cashWithdrawal"
+        ]
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Emeralde Credit Card",
@@ -475,36 +678,6 @@
         "description": "1% fuel surcharge waiver on all fuel stations"
       }
     ],
-    "feesAndCharges": {
-      "annual": {
-        "value": 12000,
-        "type": "fixed",
-        "description": "plus GST (waived on spends over ₹10 lakh)"
-      },
-      "joining": {
-        "value": 12000,
-        "type": "fixed",
-        "description": "plus GST"
-      },
-      "cashWithdrawal": {
-        "value": 3.75,
-        "type": "percentage",
-        "description": "interest per month"
-      },
-      "forex": {
-        "value": 2,
-        "type": "percentage",
-        "description": "reduced mark-up fee on international transactions"
-      },
-      "fuelTransaction": {
-        "value": 1,
-        "type": "percentage",
-        "description": "surcharge (waived)"
-      }
-    },
-    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
-    "updatedAt": "2026-03-04",
-    "dataSource": "scraped",
     "perks": [
       {
         "category": "Travel",
@@ -541,12 +714,50 @@
         "title": "Insurance Cover",
         "description": "Air Accident Insurance cover up to ₹3 crore"
       }
-    ]
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 12000,
+        "type": "fixed",
+        "description": "plus GST (waived on spends over ₹10 lakh)"
+      },
+      "joining": {
+        "value": 12000,
+        "type": "fixed",
+        "description": "plus GST"
+      },
+      "cashWithdrawal": {
+        "value": 3.75,
+        "type": "percentage",
+        "description": "interest per month"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage",
+        "description": "reduced mark-up fee on international transactions"
+      },
+      "fuelTransaction": {
+        "value": 1,
+        "type": "percentage",
+        "description": "surcharge (waived)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000,
+        "description": "plus GST (waived on spends over ₹10 lakh)"
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+    "updatedAt": "2026-03-04",
+    "dataSource": "scraped",
+    "status": "published"
   },
   {
     "name": "Adani One ICICI Bank Signature Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "A co-branded credit card offering exclusive airport experiences, Adani One rewards, and entertainment benefits.",
     "benefits": [
       {
@@ -574,34 +785,6 @@
         "description": "1.5 reward points per ₹100 spent on Domestic transactions."
       }
     ],
-    "feesAndCharges": {
-      "annual": {
-        "value": 5000,
-        "type": "fixed",
-        "description": "Waived off on spends over ₹6 lakh in the previous year."
-      },
-      "joining": {
-        "value": 5000,
-        "type": "fixed"
-      },
-      "cashWithdrawal": {
-        "value": 0,
-        "type": "fixed",
-        "description": "3.75% interest per month on ATM withdrawals (cash advances)."
-      },
-      "forex": {
-        "value": 3.5,
-        "type": "percentage"
-      },
-      "fuelTransaction": {
-        "value": 1,
-        "type": "percentage",
-        "description": "Fuel surcharge."
-      }
-    },
-    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card",
-    "updatedAt": "2026-03-04",
-    "dataSource": "scraped",
     "perks": [
       {
         "category": "Travel",
@@ -648,12 +831,74 @@
         "title": "Domestic Lounge Access",
         "description": "4 complimentary domestic airport lounge access quarterly."
       }
-    ]
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed",
+        "description": "Waived off on spends over ₹6 lakh in the previous year."
+      },
+      "joining": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed",
+        "description": "3.75% interest per month on ATM withdrawals (cash advances)."
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "fuelTransaction": {
+        "value": 1,
+        "type": "percentage",
+        "description": "Fuel surcharge."
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 600000,
+        "description": "Waived off on spends over ₹6 lakh in the previous year."
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": "Requires ₹75,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card",
+    "updatedAt": "2026-03-04",
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-adani-signature",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Adani One ICICI Bank Platinum Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "Offers premium travel, stay, and airport perks with fuel and entertainment benefits, especially within the Adani One ecosystem.",
     "benefits": [
       {
@@ -706,7 +951,7 @@
       },
       {
         "category": "Entertainment",
-        "type": "cashback",
+        "type": "discount",
         "value": 25,
         "description": "25% off up to ₹100 on 2 movie tickets monthly via INOX/BookMyShow"
       },
@@ -715,6 +960,13 @@
         "type": "cashback",
         "value": 1,
         "description": "1% fuel surcharge waiver up to ₹4,000"
+      }
+    ],
+    "perks": [
+      {
+        "category": "Travel",
+        "title": "Porter Services",
+        "description": "Up to 4 Porter services worth ₹2000 for ₹1 lakh annual spend"
       }
     ],
     "feesAndCharges": {
@@ -738,26 +990,49 @@
         "type": "percentage"
       },
       "fuelTransaction": {
-        "value": 0,
+        "value": null,
         "type": "fixed",
         "description": "Actual fee not specified, 1% waiver available"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000,
+        "description": "Waived on spends over ₹3 lakh (plus GST)"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹75,000 spend (previous quarter)"
       }
     },
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card",
     "updatedAt": "2026-03-04",
     "dataSource": "scraped",
-    "perks": [
-      {
-        "category": "Travel",
-        "title": "Porter Services",
-        "description": "Up to 4 Porter services worth ₹2000 for ₹1 lakh annual spend"
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-adani-platinum",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
       }
-    ]
+    },
+    "status": "published"
   },
   {
     "name": "MakeMyTrip ICICI Bank Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Mastercard"
+    ],
     "description": "Best for travel enthusiasts, offering up to 6% myCash on MakeMyTrip bookings, low 0.99% forex markup, and complimentary MMTBLACK Gold membership.",
     "benefits": [
       {
@@ -800,18 +1075,54 @@
         "type": "percentage"
       },
       "fuelTransaction": {
-        "value": 0,
+        "value": null,
         "type": "fixed"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 300000,
+        "description": "Plus GST. Waived off on spend over ₹3 lakh in one year."
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹75,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 1,
+        "precondition": ""
       }
     },
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-credit-card",
     "updatedAt": "2026-03-04",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-mmt",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": [
+          "forex"
+        ]
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Emirates Skywards ICICI Bank Emeralde Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "High-end flying perks with Skywards miles and exclusive benefits.",
     "benefits": [
       {
@@ -833,6 +1144,23 @@
         "description": "2 Skywards miles per ₹100 on international spend"
       }
     ],
+    "perks": [
+      {
+        "category": "General",
+        "title": "10,000 Skywards Miles as",
+        "description": "10,000 Skywards Miles as a joining benefit"
+      },
+      {
+        "category": "General",
+        "title": "10,000 Skywards Miles on",
+        "description": "10,000 Skywards Miles on annual renewal"
+      },
+      {
+        "category": "Entertainment",
+        "title": "BOGO Movie Tickets",
+        "description": "Buy one get one free on movie tickets via BookMyShow, up to ₹750 off, four times a month"
+      }
+    ],
     "feesAndCharges": {
       "annual": {
         "value": 10000,
@@ -850,9 +1178,8 @@
         "description": "Interest per month"
       },
       "forex": {
-        "value": 0,
-        "type": "percentage",
-        "description": "Not specified, defaulting to 0"
+        "value": 3.5,
+        "type": "percentage"
       },
       "fuelTransaction": {
         "value": 1,
@@ -863,28 +1190,33 @@
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-emeralde",
     "updatedAt": "2026-03-04",
     "dataSource": "scraped",
-    "perks": [
-      {
-        "category": "General",
-        "title": "10,000 Skywards Miles as",
-        "description": "10,000 Skywards Miles as a joining benefit"
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-emirates-emeralde",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "forex": 3.5
       },
-      {
-        "category": "General",
-        "title": "10,000 Skywards Miles on",
-        "description": "10,000 Skywards Miles on annual renewal"
-      },
-      {
-        "category": "Entertainment",
-        "title": "BOGO Movie Tickets",
-        "description": "Buy one get one free on movie tickets via BookMyShow, up to ₹750 off, four times a month"
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
       }
-    ]
+    },
+    "status": "published"
   },
   {
     "name": "HPCL Coral Credit Card",
     "bankName": "ICICI Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "A co-branded credit card offering fuel savings, reward points, and movie ticket discounts, primarily beneficial for HPCL users.",
     "benefits": [
       {
@@ -901,7 +1233,7 @@
       },
       {
         "category": "Entertainment",
-        "type": "cashback",
+        "type": "discount",
         "value": 25,
         "description": "25% off up to ₹100 on 2 movie tickets monthly via BookMyShow"
       },
@@ -935,7 +1267,7 @@
         "type": "fixed"
       },
       "cashWithdrawal": {
-        "value": 0,
+        "value": null,
         "type": "fixed",
         "description": "Interest of 3.75% per month applies"
       },
@@ -947,11 +1279,32 @@
         "value": 0,
         "type": "fixed",
         "description": "1% surcharge waived on transactions between ₹400-₹4,000 at HPCL pumps"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000,
+        "description": "Waived off on spending ₹50,000 in the previous year"
       }
     },
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-coral-credit-card",
     "updatedAt": "2026-03-04",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-hpcl-coral",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "ICICI Bank Manchester United Platinum Credit Card",
@@ -979,7 +1332,7 @@
       },
       {
         "category": "Shopping",
-        "type": "cashback",
+        "type": "discount",
         "value": 10,
         "description": "10% off on merchandise at the Manchester United online store"
       },
@@ -991,7 +1344,7 @@
       },
       {
         "category": "Entertainment",
-        "type": "cashback",
+        "type": "discount",
         "value": 25,
         "description": "25% off up to ₹100 on movie tickets, twice a month at BookMyShow and INOX"
       }
@@ -1007,21 +1360,929 @@
         "type": "fixed"
       },
       "cashWithdrawal": {
-        "value": 0,
+        "value": null,
         "type": "fixed"
       },
       "forex": {
-        "value": 0,
+        "value": null,
         "type": "fixed"
       },
       "fuelTransaction": {
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge is waived on transactions between ₹400-₹4,000 at HPCL pumps"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 125000,
+        "description": "Waived on spending over ₹1,25,000 in a year"
       }
     },
     "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/manchester-platinum-card",
     "updatedAt": "2026-03-04",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "status": "published"
+  },
+  {
+    "name": "Automobile Associated Benefits HPCL Coral Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-coral-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Card Cancellation",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/cancellation",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Credit Card Against Fixed Deposit",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/credit-card-against-fixed-deposit",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Cricket Enthusiasts Chennai Super Kings Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/csk-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Custom Design Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/expressions-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Defence Personnel Parakram Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Frequent Flyers Emirates Skywards Rubyx Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/emirates-rubyx-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Frequent Holiday Goers MakeMyTrip Signature Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/makemytrip/signature-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Fuel Credit Cards",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/fuel",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "High-End Flying Perks Emirates Emeralde Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/emirates-emeralde-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Loan on your Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/personal-loan-on-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Luxurious Lifestyle Emeralde Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Luxury Travel and Lifestyle Emirates Sapphiro Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/emirates-sapphiro",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Platinum Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/makemytrip/platinum-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "PRE Approved Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/pre-approved-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Premium Travel & Stay Perks Adani One Platinum Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Rewards on Amazon Purchases Amazon Pay Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Rewards on Everyday Spends Platinum Chip Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/platinum-chip-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Top-Notch Airport Experience Adani One Signature Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Unmatched Savings on Fuel HPCL Super Saver Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "ICICI Bank HPCL Super Saver Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Visa",
+      "RuPay",
+      "American Express"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Other retail spend: 2 points per ₹100"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 20,
+        "description": "Groceries, utilities, telecom, government payments and department stores: 20 points per ₹100"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 20,
+        "description": "Groceries, utilities, telecom, government payments and department stores: 20 points per ₹100"
+      },
+      {
+        "category": "Telecom",
+        "type": "reward_points",
+        "value": 20,
+        "description": "Groceries, utilities, telecom, government payments and department stores: 20 points per ₹100"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Insurance: base rate, capped per statement cycle"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹75,000 spend per quarter"
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/icici/icici-hpcl-super-saver.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-hpcl-super-saver",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 5,
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "ICICI Bank Emeralde Credit Card (Metal)",
+    "bankName": "ICICI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1.6% of spend, points valued at ₹0.4 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 4,
+        "description": "Effective 1.6% of spend, points valued at ₹0.4 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.4% of spend, points valued at ₹0.4 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.4% of spend, points valued at ₹0.4 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 12000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 12000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 2,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 1000000
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card",
+    "updatedAt": "2026-12-18",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-emeralde",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 12000,
+        "joining": 12000,
+        "forex": 2,
+        "annualFeeWaiver.minAnnualSpendInr": 1000000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Emirates Skywards ICICI Bank Sapphiro Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹75,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-emirates-sapphiro",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 5000,
+        "joining": 5000,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "ICICI Bank Expressions Credit Card",
+    "bankName": "ICICI Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 0.75% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 0.75% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.25% of spend, points valued at ₹0.25 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 150000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹75,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.icici.bank.in/personal-banking/cards/credit-card",
+    "updatedAt": "2026-12-18",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/icici-expressions",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 4,
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 150000
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   }
 ]

@@ -3,11 +3,14 @@
     "name": "Axis My Zone Credit Card",
     "bankName": "Axis Bank",
     "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
     "description": "Lifestyle card with Swiggy/movie offers and surcharge waivers",
     "benefits": [
       {
         "category": "Swiggy",
-        "type": "cashback",
+        "type": "discount",
         "value": 15,
         "description": "Swiggy discount; caps/partners apply"
       },
@@ -48,14 +51,40 @@
         "description": "1% surcharge waiver for eligible transactions"
       }
     },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
     "link": "https://www.axisbank.com/retail/cards/credit-card/my-zone-credit-card",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-myzone",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "LIC Axis Bank Signature Credit Card",
     "bankName": "Axis Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "Signature-tier co-branded card with lifestyle and shopping rewards",
     "benefits": [
       {
@@ -100,14 +129,43 @@
         "description": "1% surcharge waiver at select stations"
       }
     },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
     "link": "https://www.axisbank.com/retail/cards/credit-card/lic-axis-bank-signature-credit-card",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-lic",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 1,
+        "conflicts": [
+          "annual",
+          "joining"
+        ]
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Flipkart Axis Bank Credit Card",
     "bankName": "Axis Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "Best for Flipkart shopping and partner merchants",
     "benefits": [
       {
@@ -157,16 +215,47 @@
         "value": 1,
         "type": "percentage",
         "description": "1% surcharge waiver (caps apply)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 350000
       }
     },
     "link": "https://www.axisbank.com/retail/cards/credit-card/flipkart-axisbank-credit-card",
     "updatedAt": "2025-09-06",
-    "dataSource": "manual"
+    "dataSource": "manual",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/axis/axis-flipkart.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-flipkart",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annualFeeWaiver.minAnnualSpendInr": 350000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 5,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "IndiGo Axis Bank Premium Credit Card",
     "bankName": "Axis Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "Unlocks a world of exciting travel rewards with IndiGo BluChips, bringing you closer to your next adventure with every purchase.",
     "benefits": [
       {
@@ -182,34 +271,6 @@
         "description": "Collect 2 IndiGo BluChips on every ₹100 spent on all eligible categories"
       }
     ],
-    "feesAndCharges": {
-      "annual": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Amount not specified on page"
-      },
-      "joining": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Amount not specified on page"
-      },
-      "cashWithdrawal": {
-        "value": 0,
-        "type": "fixed"
-      },
-      "forex": {
-        "value": 2.5,
-        "type": "percentage",
-        "description": "Lowered forex mark-up on foreign currency transactions"
-      },
-      "fuelTransaction": {
-        "value": 0,
-        "type": "fixed"
-      }
-    },
-    "link": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card",
-    "updatedAt": "2026-03-01",
-    "dataSource": "scraped",
     "perks": [
       {
         "category": "Travel",
@@ -226,12 +287,71 @@
         "title": "Milestone Benefit",
         "description": "Earn 5000 IndiGo BluChips vouchers at spend milestones of ₹2 Lakhs, ₹5 Lakhs, ₹8 Lakhs, and ₹12 Lakhs (total up to 20,000 BluChips)"
       }
-    ]
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "Lowered forex mark-up on foreign currency transactions"
+      },
+      "fuelTransaction": {
+        "value": null,
+        "type": "fixed"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card",
+    "updatedAt": "2026-03-01",
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-indigo-premium",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 5000,
+        "joining": 5000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "IndianOil Axis Bank Credit Card",
     "bankName": "Axis Bank",
     "cardType": "cobrand",
+    "networks": [
+      "Visa"
+    ],
     "description": "Earn accelerated reward points on fuel at IOCL outlets and online shopping, enjoy discounts on movie tickets, and fuel surcharge waivers.",
     "benefits": [
       {
@@ -254,7 +374,7 @@
       },
       {
         "category": "Entertainment",
-        "type": "cashback",
+        "type": "discount",
         "value": 10,
         "description": "Up to 10% instant discount on BookMyShow movie tickets"
       },
@@ -276,26 +396,54 @@
         "type": "fixed"
       },
       "cashWithdrawal": {
-        "value": 0,
+        "value": null,
         "type": "fixed"
       },
       "forex": {
-        "value": 0,
+        "value": 3.5,
         "type": "percentage"
       },
       "fuelTransaction": {
-        "value": 0,
+        "value": null,
         "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 350000,
+        "description": "Waived on spending ₹3,50,000 in a card anniversary year"
       }
     },
     "link": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
     "updatedAt": "2026-03-01",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-indianoil",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "forex": 3.5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": [
+          "joining"
+        ]
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Airtel Axis Bank Credit Card",
     "bankName": "Axis Bank",
     "cardType": "cobrand",
+    "networks": [
+      "RuPay"
+    ],
     "description": "",
     "benefits": [
       {
@@ -308,38 +456,64 @@
     "feesAndCharges": {
       "annual": {
         "value": 0,
-        "type": "fixed",
-        "description": ""
+        "type": "fixed"
       },
       "joining": {
         "value": 0,
-        "type": "fixed",
-        "description": ""
+        "type": "fixed"
       },
       "cashWithdrawal": {
-        "value": 0,
-        "type": "fixed",
-        "description": ""
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
       },
       "forex": {
-        "value": 0,
-        "type": "fixed",
-        "description": ""
+        "value": 3.5,
+        "type": "percentage"
       },
       "fuelTransaction": {
-        "value": 0,
-        "type": "fixed",
-        "description": ""
+        "value": null,
+        "type": "fixed"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
       }
     },
     "link": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
     "updatedAt": "2026-03-01",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/axis/axis-airtel.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "forex": 3.5,
+        "cashWithdrawal": 2.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": [
+          "annual",
+          "joining"
+        ]
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Axis HORIZON Credit Card",
     "bankName": "Axis Bank",
     "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
     "description": "A credit card offering accelerated rewards on travel, international lounge access, and general spending, with significant welcome and renewal EDGE Miles benefits.",
     "benefits": [
       {
@@ -363,59 +537,90 @@
     ],
     "feesAndCharges": {
       "annual": {
-        "value": 0,
+        "value": 3000,
         "type": "fixed"
       },
       "joining": {
-        "value": 0,
+        "value": 3000,
         "type": "fixed"
       },
       "cashWithdrawal": {
-        "value": 0,
+        "value": null,
         "type": "fixed"
       },
       "forex": {
-        "value": 0,
-        "type": "fixed"
+        "value": 3.5,
+        "type": "percentage"
       },
       "fuelTransaction": {
-        "value": 0,
+        "value": null,
         "type": "fixed"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 32,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 8,
+        "precondition": ""
       }
     },
     "link": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
     "updatedAt": "2026-03-02",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-horizon",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 3000,
+        "joining": 3000,
+        "forex": 3.5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Axis Bank Magnus Credit Card",
     "bankName": "Axis Bank",
     "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
     "description": "A premium credit card offering extensive travel benefits, dining discounts, and high reward points on general and travel spends.",
     "benefits": [
       {
         "category": "General",
         "type": "reward_points",
         "value": 12,
-        "description": "EDGE Reward points per ₹200 on spends up to ₹1.50 Lakhs per calendar month"
+        "description": "EDGE Reward points per ₹200 on spends up to ₹1.50 Lakhs per calendar month",
+        "perInr": 200
       },
       {
         "category": "General",
         "type": "reward_points",
         "value": 35,
-        "description": "EDGE Reward points per ₹200 on incremental spends above ₹1.50 Lakhs per calendar month"
+        "description": "EDGE Reward points per ₹200 on incremental spends above ₹1.50 Lakhs per calendar month",
+        "perInr": 200
       },
       {
         "category": "Travel",
         "type": "reward_points",
         "value": 60,
-        "description": "5X EDGE Reward points (equivalent to 60 points per ₹200) on spends via Travel EDGE"
-      },
-      {
-        "category": "Travel",
-        "type": "reward_points",
-        "value": 2,
-        "description": "Partner miles for every 5 EDGE Reward points across 20 travel partners"
+        "description": "5X EDGE Reward points (equivalent to 60 points per ₹200) on spends via Travel EDGE",
+        "perInr": 200
       },
       {
         "category": "Travel",
@@ -430,35 +635,6 @@
         "description": "Up to 30% discount at over 4,000 restaurants across India"
       }
     ],
-    "feesAndCharges": {
-      "annual": {
-        "value": 12500,
-        "type": "fixed",
-        "description": "Waived off on spend of ₹25 Lakhs in preceding year"
-      },
-      "joining": {
-        "value": 0,
-        "type": "fixed"
-      },
-      "cashWithdrawal": {
-        "value": 0,
-        "type": "fixed",
-        "description": "No cash withdrawal fees"
-      },
-      "forex": {
-        "value": 2,
-        "type": "percentage",
-        "description": "Reduced mark-up fee on foreign transactions"
-      },
-      "fuelTransaction": {
-        "value": 1,
-        "type": "percentage",
-        "description": "1% fuel surcharge waiver for transactions between ₹400 to ₹4000 (Capped at ₹400 per month)"
-      }
-    },
-    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
-    "updatedAt": "2026-03-02",
-    "dataSource": "scraped",
     "perks": [
       {
         "category": "Travel",
@@ -479,58 +655,160 @@
         "category": "General",
         "title": "Insurance Cover",
         "description": "Insurance benefits including purchase protection and lost card liability programs"
-      }
-    ]
-  },
-  {
-    "name": "Axis Bank Atlas Credit Card",
-    "bankName": "Axis Bank",
-    "cardType": "regular",
-    "description": "An airlines agnostic travel credit card designed to benefit you on every travel you make. Enjoy exclusive travel benefits and much more.",
-    "benefits": [
-      {
-        "category": "Travel",
-        "type": "cashback",
-        "value": 5,
-        "description": "5 EDGE Miles on travel spends (1 EDGE Mile = ₹1)"
       },
       {
-        "category": "General",
-        "type": "cashback",
-        "value": 2,
-        "description": "2 EDGE Miles on other spends (1 EDGE Mile = ₹1)"
+        "category": "Travel",
+        "title": "Partner Transfers",
+        "description": "2 partner miles for every 5 EDGE Reward points across 20 travel partners"
       }
     ],
     "feesAndCharges": {
       "annual": {
-        "value": 0,
-        "type": "fixed"
+        "value": 12500,
+        "type": "fixed",
+        "description": "Waived off on spend of ₹25 Lakhs in preceding year"
       },
       "joining": {
         "value": 0,
         "type": "fixed"
       },
       "cashWithdrawal": {
-        "value": 0,
-        "type": "fixed"
+        "value": null,
+        "type": "fixed",
+        "description": "No cash withdrawal fees"
       },
       "forex": {
-        "value": 0,
-        "type": "fixed"
+        "value": 2,
+        "type": "percentage",
+        "description": "Reduced mark-up fee on foreign transactions"
       },
       "fuelTransaction": {
-        "value": 0,
+        "value": 1,
+        "type": "percentage",
+        "description": "1% fuel surcharge waiver for transactions between ₹400 to ₹4000 (Capped at ₹400 per month)"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 2500000,
+        "description": "Waived off on spend of ₹25 Lakhs in preceding year"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "updatedAt": "2026-03-02",
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-magnus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {},
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": [
+          "joining"
+        ]
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Atlas Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "networks": [
+      "Mastercard"
+    ],
+    "description": "An airlines agnostic travel credit card designed to benefit you on every travel you make. Enjoy exclusive travel benefits and much more.",
+    "benefits": [
+      {
+        "category": "Travel",
+        "type": "miles",
+        "value": 5,
+        "description": "5 EDGE Miles on travel spends (1 EDGE Mile = ₹1)"
+      },
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 2,
+        "description": "2 EDGE Miles on other spends (1 EDGE Mile = ₹1)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
         "type": "fixed"
+      },
+      "joining": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "fuelTransaction": {
+        "value": null,
+        "type": "fixed"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": ""
+      },
+      "international": {
+        "quantity": 4,
+        "precondition": ""
       }
     },
     "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
     "updatedAt": "2026-03-02",
-    "dataSource": "scraped"
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/axis/axis-atlas.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        },
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-atlas",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 5000,
+        "joining": 5000,
+        "forex": 3.5,
+        "cashWithdrawal": 2.5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "Axis Bank Reserve Credit Card",
     "bankName": "Axis Bank",
     "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
     "description": "A luxury credit card enriched with best-in-class privileges and unbridled indulgences, designed to make every journey special.",
     "benefits": [
       {
@@ -546,36 +824,6 @@
         "description": "Rewards Program"
       }
     ],
-    "feesAndCharges": {
-      "annual": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page"
-      },
-      "joining": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page"
-      },
-      "cashWithdrawal": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page"
-      },
-      "forex": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page"
-      },
-      "fuelTransaction": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page"
-      }
-    },
-    "link": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
-    "updatedAt": "2026-03-02",
-    "dataSource": "scraped",
     "perks": [
       {
         "category": "Travel",
@@ -612,12 +860,67 @@
         "title": "Golf Privileges",
         "description": "Complimentary golf rounds"
       }
-    ]
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 50000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 50000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed",
+        "description": "Not specified on page"
+      },
+      "forex": {
+        "value": 1.5,
+        "type": "percentage"
+      },
+      "fuelTransaction": {
+        "value": null,
+        "type": "fixed",
+        "description": "Not specified on page"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 3500000
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
+    "updatedAt": "2026-03-02",
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-reserve",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 50000,
+        "joining": 50000,
+        "forex": 1.5,
+        "annualFeeWaiver.minAnnualSpendInr": 3500000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   },
   {
     "name": "REWARDS Credit Card",
     "bankName": "Axis Bank",
     "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
     "description": "Earn welcome benefit, milestone, membership benefits and complimentary lounge access with Axis Bank's REWARDS Credit Card.",
     "benefits": [
       {
@@ -628,41 +931,11 @@
       },
       {
         "category": "Dining",
-        "type": "cashback",
+        "type": "discount",
         "value": 30,
         "description": "₹150 instant discount on Swiggy on a minimum Transaction value of ₹500 (30% discount)"
       }
     ],
-    "feesAndCharges": {
-      "annual": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page, assumed 0."
-      },
-      "joining": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page, assumed 0."
-      },
-      "cashWithdrawal": {
-        "value": 0,
-        "type": "fixed",
-        "description": "Not specified on page, assumed 0."
-      },
-      "forex": {
-        "value": 0,
-        "type": "percentage",
-        "description": "Not specified on page, assumed 0."
-      },
-      "fuelTransaction": {
-        "value": 0,
-        "type": "percentage",
-        "description": "Fuel surcharge waiver is a benefit, not a fee. Fee not explicitly stated, assumed 0."
-      }
-    },
-    "link": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
-    "updatedAt": "2026-03-02",
-    "dataSource": "scraped",
     "perks": [
       {
         "category": "General",
@@ -684,6 +957,2112 @@
         "title": "Renewal Benefit",
         "description": "Bouquet of memberships up to ₹1,000 every anniversary year"
       }
-    ]
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed",
+        "description": "Not specified on page, assumed 0."
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "fuelTransaction": {
+        "value": null,
+        "type": "percentage",
+        "description": "Fuel surcharge waiver is a benefit, not a fee. Fee not explicitly stated, assumed 0."
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+    "updatedAt": "2026-03-02",
+    "dataSource": "scraped",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-rewards",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Airport Lounge Access Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/airport-lounge-access-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Axis Bank Ace Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1.5,
+        "description": "Effective 1.5% of spend (CardAdvisor)"
+      },
+      {
+        "category": "Swiggy",
+        "type": "cashback",
+        "value": 4,
+        "description": "Effective 4% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Zomato",
+        "type": "cashback",
+        "value": 4,
+        "description": "Effective 4% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      },
+      {
+        "category": "Ola",
+        "type": "cashback",
+        "value": 4,
+        "description": "Effective 4% of spend (CardAdvisor)",
+        "capPerMonthInr": 500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 499,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-ace",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 499,
+        "joining": 499,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Aura Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-aura-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Axis Bank Freecharge Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.5,
+        "description": "Effective 0.1% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-freecharge",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 250,
+        "joining": 250,
+        "forex": 3.5,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Freecharge Plus Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 350,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 350,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 50000
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-freecharge-plus-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-freecharge-plus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 350,
+        "joining": 350,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 50000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Kwik Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-kwik-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Axis Bank MY Zone Easy Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Axis Bank Privilege Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 500000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-privilege",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1500,
+        "joining": 1500,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 500000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Select Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1% of spend, points valued at ₹0.2 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 10,
+        "description": "Effective 2% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 3000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 800000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-select",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 3000,
+        "joining": 3000,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 800000,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Shoppers Stop Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 100000
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-shoppers-stop-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-shoppers-stop",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 100000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Vistara Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Axis Bank Vistara Infinite Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-infinite-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Axis Bank Vistara Signature Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-signature-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Credit Card Referral Program",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/credit-card-referral-program",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Dining Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/dining-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "FD linked Credit Cards",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/credit-card-against-fixed-deposit",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Fibe Axis Bank Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      },
+      {
+        "category": "Entertainment",
+        "type": "cashback",
+        "value": 3,
+        "description": "Effective 3% of spend (CardAdvisor)",
+        "capPerMonthInr": 1500
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous month)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/fibe-axis-bank-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-fibe",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Flipkart Axis Bank Super Elite Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 1% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-flipkart-super-elite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Google PAY Flex Axis Bank Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.4,
+        "description": "Effective 0.4% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-google-pay-flex",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Indianoil Premium Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.67,
+        "description": "Effective 0.67% of spend, points valued at ₹1 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 1.33,
+        "description": "Effective 1.33% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 1000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 30000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-indianoil-premium",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 1000,
+        "joining": 1000,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 30000,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "IndiGo Axis Bank Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.42% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.84% of spend, points valued at ₹0.42 (CardAdvisor)"
+      },
+      {
+        "category": "Groceries",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 0.84% of spend, points valued at ₹0.42 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 799,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 799,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-indigo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 799,
+        "joining": 799,
+        "forex": 3.5,
+        "benefits": 3
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Instant Loan on Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/instant-loan-on-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "LIC Axis Bank Platinum Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Miles More Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Neo Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 0.5,
+        "description": "Effective 0.1% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 250,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-neo",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 250,
+        "joining": 250,
+        "forex": 3.5,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Pride Platinum Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/pride-platinum-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Pride Signature Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/pride-signature-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Privilege Easy Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "benefits": [],
+    "feesAndCharges": {
+      "annual": {
+        "value": null,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": null,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": null,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/privilege-easy-credit-card",
+    "updatedAt": "2026-08-16",
+    "dataSource": "scraped",
+    "status": "pending"
+  },
+  {
+    "name": "Samsung Axis Bank Infinite Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1% of spend, points valued at ₹0.2 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 15,
+        "description": "Effective 3% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 5000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 700000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-samsung-infinite",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 5000,
+        "joining": 5000,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 700000,
+        "benefits": 2
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Samsung Axis Bank Signature Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 5,
+        "description": "Effective 1% of spend, points valued at ₹0.2 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      },
+      "annualFeeWaiver": {
+        "minAnnualSpendInr": 200000
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-signature-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-samsung-signature",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 500,
+        "joining": 500,
+        "forex": 3.5,
+        "annualFeeWaiver.minAnnualSpendInr": 200000,
+        "benefits": 1
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Spicejet Axis Bank Voyage Black Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 1.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 6,
+        "description": "Effective 3% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Entertainment",
+        "type": "reward_points",
+        "value": 6,
+        "description": "Effective 3% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 6,
+        "description": "Effective 3% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 2000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 2000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-black-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-spicejet-voyage-black",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 2000,
+        "joining": 2000,
+        "forex": 3.5,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Spicejet Axis Bank Voyage Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "regular",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1.5,
+        "description": "Effective 0.75% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Dining",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 1.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Entertainment",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 1.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      },
+      {
+        "category": "Utilities",
+        "type": "reward_points",
+        "value": 3,
+        "description": "Effective 1.5% of spend, points valued at ₹0.5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 750,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 750,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "fixed"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 4,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-spicejet-voyage",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "annual": 750,
+        "joining": 750,
+        "forex": 3.5,
+        "benefits": 4
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Scapia Axis Bank Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "cobrand",
+    "networks": [
+      "Mastercard",
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 10,
+        "description": "10 Scapia Coins per Rs 100 on the Mastercard",
+        "minTxnInr": 20
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": 2.5,
+        "type": "percentage",
+        "description": "2.5% (Min. ₹500)"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
+    "updatedAt": "2026-12-03",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "india-credit-card-benefits",
+          "url": "https://github.com/technomadindie/india-credit-card-benefits/blob/main/data/cards/axis/axis-scapia.json",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 0,
+        "joining": 0,
+        "forex": 0,
+        "cashWithdrawal": 2.5
+      },
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 4,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Burgundy Private Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 7.5,
+        "description": "Effective 6% of spend, points valued at ₹0.8 (CardAdvisor)"
+      },
+      {
+        "category": "Insurance",
+        "type": "reward_points",
+        "value": 7.5,
+        "description": "Effective 6% of spend, points valued at ₹0.8 (CardAdvisor)"
+      },
+      {
+        "category": "Rent",
+        "type": "reward_points",
+        "value": 7.5,
+        "description": "Effective 6% of spend, points valued at ₹0.8 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 100000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 100000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.axisbank.com/retail/cards/credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-burgundy-private",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 3,
+        "annual": 100000,
+        "joining": 100000,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "LIC Axis Bank RuPay Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "reward_points",
+        "value": 1,
+        "description": "Effective 0.95% of spend, points valued at ₹0.95 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "reward_points",
+        "value": 2,
+        "description": "Effective 1.9% of spend, points valued at ₹0.95 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 8,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      }
+    },
+    "link": "https://www.axisbank.com/retail/cards/credit-card",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-lic-rupay",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Miles & More Axis Bank World Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "premium",
+    "networks": [
+      "Mastercard"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 2,
+        "description": "Effective 2% of spend, points valued at ₹1 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 3500,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 3500,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "lounge": {
+      "domestic": {
+        "quantity": 16,
+        "precondition": "Requires ₹50,000 spend (previous quarter)"
+      },
+      "international": {
+        "quantity": 2,
+        "precondition": ""
+      }
+    },
+    "link": "https://www.axisbank.com/retail/cards/credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-miles-more",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 3500,
+        "joining": 3500,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Olympus Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 4% of spend, points valued at ₹4 (CardAdvisor)"
+      },
+      {
+        "category": "International",
+        "type": "miles",
+        "value": 2,
+        "description": "Effective 8% of spend, points valued at ₹4 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 20000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 20000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 1.8,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axisbank.com/retail/cards/credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-olympus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 2,
+        "annual": 20000,
+        "joining": 20000,
+        "forex": 1.8
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank Primus Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "premium",
+    "networks": [
+      "Visa"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "miles",
+        "value": 1,
+        "description": "Effective 5% of spend, points valued at ₹5 (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 300000,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 500000,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 0,
+        "type": "percentage",
+        "description": "No markup on foreign spends (open dataset)"
+      }
+    },
+    "link": "https://www.axisbank.com/retail/cards/credit-card",
+    "updatedAt": "2026-11-13",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-primus",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 300000,
+        "joining": 500000,
+        "forex": 0
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
+  },
+  {
+    "name": "Axis Bank SUPERMONEY RuPay Credit Card",
+    "bankName": "Axis Bank",
+    "cardType": "entry",
+    "networks": [
+      "RuPay"
+    ],
+    "benefits": [
+      {
+        "category": "General",
+        "type": "cashback",
+        "value": 1,
+        "description": "Effective 1% of spend (CardAdvisor)"
+      }
+    ],
+    "feesAndCharges": {
+      "annual": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "joining": {
+        "value": 0,
+        "type": "fixed"
+      },
+      "cashWithdrawal": {
+        "value": null,
+        "type": "percentage"
+      },
+      "forex": {
+        "value": 3.5,
+        "type": "percentage"
+      }
+    },
+    "link": "https://www.axisbank.com/retail/cards/credit-card",
+    "updatedAt": "2026-12-26",
+    "dataSource": "open-data",
+    "openData": {
+      "sources": [
+        {
+          "name": "CardAdvisor",
+          "url": "https://cardadvisor.in/cards/axis-supermoney",
+          "license": "CC BY 4.0",
+          "snapshot": "2026-12-26"
+        }
+      ],
+      "filled": {
+        "benefits": 1,
+        "annual": 0,
+        "joining": 0,
+        "forex": 3.5
+      },
+      "placeholderLink": true,
+      "crossCheck": {
+        "date": "2026-12-26",
+        "agreed": 3,
+        "conflicts": []
+      }
+    },
+    "status": "published"
   }
 ]
