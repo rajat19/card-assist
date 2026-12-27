@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Queue the next deploy rather than kill one that is halfway through publishing.
+  cancel-in-progress: false
 
 jobs:
   # The full CI run (ci.yml) for this commit; nothing deploys unless it passes.
@@ -26,12 +27,12 @@ jobs:
       pages: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
           cache: npm
@@ -43,10 +44,10 @@ jobs:
         run: npm run build
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: dist
 
@@ -58,10 +59,42 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+  # The live site, not the artifact: catches a wrong base path, an empty upload or a
+  # prerender that lost pages. Retries because the Pages CDN can lag a minute.
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: ${{ needs.deploy.outputs.page_url }}
+    steps:
+      - name: Home, sitemap and three card pages
+        run: |
+          set -euo pipefail
+          SITE="${SITE%/}/"
+          # Fetch into a variable first: piping curl into `grep -q` makes curl fail on
+          # the closed pipe, and --retry-all-errors would then retry it.
+          get() { curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors "$1"; }
+          home=$(get "$SITE")
+          grep -q 'Indian credit cards</h1>' <<< "$home" || { echo "home page is not prerendered"; exit 1; }
+          sitemap=$(get "${SITE}sitemap.xml")
+          urls=$(grep -o '<loc>[^<]*/cards/[^<]*</loc>' <<< "$sitemap" | sed 's/<[^>]*>//g' || true)
+          n=$(grep -c . <<< "$urls" || true)
+          echo "sitemap card pages: $n"
+          [ "$n" -ge 250 ] || { echo "sitemap has only $n card pages"; exit 1; }
+          sed -n '1p;150p;$p' <<< "$urls" | while read -r u; do
+            page=$(get "$u")
+            title=$(grep -o '<title>[^<]*</title>' <<< "$page" || true)
+            echo "$u → $title"
+            grep -q 'fees, rewards and lounge access | CardAssist' <<< "$title" || { echo "wrong title"; exit 1; }
+          done

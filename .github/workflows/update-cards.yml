@@ -31,28 +31,54 @@ on:
         required: false
         type: string
 
+# A manual run never races the cron on the auto/update-cards branch.
+concurrency:
+  group: update-cards
+  cancel-in-progress: false
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    # The default is 6 hours; a hung browser page shouldn't burn that.
+    timeout-minutes: 120
     permissions:
       contents: write
       pull-requests: write
+      issues: write # the failure issue
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
           cache: 'npm'
 
+      # Installs retry: a registry or CDN blip shouldn't cost the whole weekly run.
       - name: Install dependencies
-        run: npm ci --ignore-scripts
+        run: for _ in 1 2 3; do npm ci --ignore-scripts && exit 0; sleep 20; done; exit 1
+
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/playwright'].version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
       - name: Install Playwright Chromium
-        run: npx playwright install chromium --with-deps
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: for _ in 1 2 3; do npx playwright install chromium --with-deps && exit 0; sleep 20; done; exit 1
+
+      # The browser is cached, its system libraries are not.
+      - name: Install Chromium system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
 
       # Open datasets (no API key). Runs first so the scraper's bank-sourced values are the
       # last word, and conflicts with bank data land in the review report, not in the files.
@@ -65,7 +91,7 @@ jobs:
 
       - name: Upload open-data review report
         if: always() && steps.open_data.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: open-data-review
           path: reports/open-data-review.md
@@ -77,26 +103,26 @@ jobs:
         env:
           BANK_FILTER: ${{ inputs.bank_filter }}
         run: |
-          ARGS=""
+          args=()
           if [ -n "$BANK_FILTER" ]; then
-            ARGS="--bank=$BANK_FILTER"
+            args+=("--bank=$BANK_FILTER")
           fi
-          npm run discover:cards -- $ARGS
+          npm run discover:cards -- "${args[@]}"
 
       - name: Run scraper
         id: scrape
         run: |
-          ARGS=""
+          args=()
           if [ -n "$BANK_FILTER" ]; then
-            ARGS="$ARGS --bank=$BANK_FILTER"
+            args+=("--bank=$BANK_FILTER")
           fi
           if [ "$PENDING_ONLY" = "true" ]; then
-            ARGS="$ARGS --pending-only"
+            args+=(--pending-only)
           fi
           if [ -n "$LIMIT" ]; then
-            ARGS="$ARGS --limit=$LIMIT"
+            args+=("--limit=$LIMIT")
           fi
-          npx tsx scripts/scrape-cards.ts $ARGS
+          npx tsx scripts/scrape-cards.ts "${args[@]}"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BANK_FILTER: ${{ inputs.bank_filter }}
@@ -113,12 +139,22 @@ jobs:
         continue-on-error: true
         run: npm run validate:cards
 
+      # Validation can't see a scrape that quietly returns less: cards gone, fees blanked.
+      # A suspicious diff still becomes a PR, but a draft labelled needs-review.
+      - name: Guard against a destructive scrape
+        id: guard
+        run: npx tsx scripts/scrape-guard.ts
+
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # PRs opened with GITHUB_TOKEN trigger no workflows, so CI would never run on
+          # them. SCRAPE_PR_TOKEN is a fine-grained PAT (this repo: Contents and Pull
+          # requests read/write). Without it the PR still opens, just with no checks.
+          token: ${{ secrets.SCRAPE_PR_TOKEN || secrets.GITHUB_TOKEN }}
           commit-message: 'chore: update card data [automated scrape]'
-          title: "🔄 Card data update — ${{ inputs.bank_filter || 'all banks' }}"
+          title: "chore: update card data — ${{ inputs.bank_filter || 'all banks' }}"
+          draft: ${{ steps.guard.outputs.suspicious == 'true' || steps.validate.outcome != 'success' }}
           body: |
             ## Automated Card Data Scrape
 
@@ -127,6 +163,9 @@ jobs:
             **Validation:** ${{ steps.validate.outcome == 'success' && '✅ passed' || '❌ failed — see the Validate step log' }}
 
             **Open data import:** ${{ steps.open_data.outputs.summary || 'not run' }} (conflicts with bank data are kept as-is — see the `open-data-review` artifact)
+
+            ### Scrape guard ${{ steps.guard.outputs.suspicious == 'true' && '⚠️ suspicious — check removed and emptied cards before merging' || '✅' }}
+            ${{ steps.guard.outputs.report }}
 
             ### Changes
             ${{ steps.scrape.outputs.change_summary }}
@@ -137,5 +176,23 @@ jobs:
             - [ ] Reward `value` units are right: percent for cashback, points per ₹100 for reward_points
             - [ ] Any card promoted from `pending` to `published` is a real product, not a category page
           branch: auto/update-cards
-          labels: data-update
+          labels: |
+            data-update
+            ${{ steps.guard.outputs.suspicious == 'true' && 'needs-review' || '' }}
           delete-branch: true
+
+      # Scheduled failures otherwise only reach whoever last edited the cron, by email.
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create pipeline-failure --color B60205 --description "A scheduled data workflow failed" --force
+          n=$(gh issue list --label pipeline-failure --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "The card scrape failed again: $RUN_URL"
+          else
+            gh issue create --label pipeline-failure --title "Weekly card scrape failed" --body "Run: $RUN_URL"
+          fi
