@@ -60,3 +60,18 @@ export function searchCards(query: string, cards: CreditCard[]): CreditCard[] {
     const results = fuse.search(trimmed);
     return results.map(r => r.item._original);
 }
+
+export interface AiSearchResult {
+    cards: CreditCard[];
+    aiReasonByName: Record<string, string | undefined>;
+    reasoning?: string;
+    displayQuery: string;
+    isAiPowered: boolean;
+    /** What the visitor typed — kept in the URL as `?q=`. */
+    query: string;
+}
+
+/** Deterministic keyword search, as a result the list view can render (or rebuild from `?q=`). */
+export function keywordSearchResult(query: string, cards: CreditCard[]): AiSearchResult {
+    return { cards: searchCards(query, cards), aiReasonByName: {}, displayQuery: query, isAiPowered: false, query };
+}

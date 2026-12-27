@@ -74,7 +74,7 @@ npm run check
 | Command | Description |
 |---|---|
 | `npm run dev` | Start dev server |
-| `npm run build` | Production build |
+| `npm run build` | Production build, then static card pages + sitemap (`scripts/prerender.ts`) |
 | `npm run check` | Typecheck + lint + data validation + tests |
 | `npm test` | Unit tests (reward maths, net value, taxonomy, shipped data) |
 | `npm run validate:cards` | Fail on invalid card data; warn on stale or capless entries |
@@ -214,3 +214,22 @@ In CI it comes from the `GEMINI_API_KEY` repository secret.
 
 Pushes to `main` run typecheck, lint, data validation and tests, then build and
 deploy to GitHub Pages. Pull requests run the same checks without deploying.
+
+`npm run build` is `vite build` followed by `scripts/prerender.ts`, which writes
+static HTML that GitHub Pages serves with HTTP 200, so crawlers and link
+previews see real content without running JS:
+
+- `dist/cards/<slug>/index.html` for every published card, with title, meta
+  description, canonical URL, Open Graph tags, JSON-LD (`FinancialProduct`) and
+  the key facts as plain HTML. The SPA bundle takes over once it loads.
+- `dist/sitemap.xml` and `dist/robots.txt`. On a project page
+  (`<user>.github.io/card-assist/`) crawlers only read `robots.txt` at the
+  domain root, so submit the sitemap in Search Console directly.
+
+Card URLs are `/card-assist/cards/<slug>/`. The slug comes from the card name
+(`src/lib/slug.ts`), so renaming a card changes its URL. A unit test fails on
+any slug collision. The list view keeps sort, search and filters in the query
+string, so a filtered view can be shared.
+
+`public/404.html` only handles paths that have no static file. It bounces to the
+app, which restores the URL and shows the not-found page.

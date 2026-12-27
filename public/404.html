@@ -3,9 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <title>CardAssist</title>
-    <!-- GitHub Pages has no server-side rewrite, so a deep link like
-         /card-assist/some/route returns this file. Stash the requested URL and
-         bounce to the app entry point, which restores it. -->
+    <!-- Only paths with no static file land here: card pages are prerendered
+         to dist/cards/<slug>/index.html and return 200 on their own. Stash the
+         requested URL and bounce to the app entry point, which restores it and
+         renders the not-found route. -->
+    <meta name="robots" content="noindex" />
     <script>
       (function () {
         sessionStorage.setItem('card-assist:redirect', location.href);

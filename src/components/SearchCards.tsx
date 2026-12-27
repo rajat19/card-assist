@@ -1,42 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, TrendingUp, X, Sparkles } from 'lucide-react';
 import { CreditCard, CATEGORIES } from '@/types/creditcard';
 import { aiSuggestCards } from '@/services/ai';
-import { searchCards } from '@/lib/cardSearch';
+import { keywordSearchResult, type AiSearchResult } from '@/lib/cardSearch';
 
-export interface AiSearchResult {
-  cards: CreditCard[];
-  aiReasonByName: Record<string, string | undefined>;
-  reasoning?: string;
-  displayQuery: string;
-  isAiPowered: boolean;
-}
+export type { AiSearchResult };
 
 interface SearchCardsProps {
   cards: CreditCard[];
+  /** Active query from the URL; the input follows it (shared links, back button). */
+  query: string;
   onSearchResults: (result: AiSearchResult) => void;
   onClearSearch: () => void;
   hasActiveSearch: boolean;
 }
 
-const SearchCards = ({ cards, onSearchResults, onClearSearch, hasActiveSearch }: SearchCardsProps) => {
-  const [searchQuery, setSearchQuery] = useState('');
+const SearchCards = ({ cards, query, onSearchResults, onClearSearch, hasActiveSearch }: SearchCardsProps) => {
+  const [searchQuery, setSearchQuery] = useState(query);
+  useEffect(() => setSearchQuery(query), [query]);
   const [loading, setLoading] = useState(false);
   const [useAi, setUseAi] = useState(false);
   const [aiUnavailable, setAiUnavailable] = useState(false);
 
   const handleKeywordSearch = (query: string) => {
     setAiUnavailable(false);
-    const results = searchCards(query, cards);
-    onSearchResults({
-      cards: results,
-      aiReasonByName: {},
-      displayQuery: query,
-      isAiPowered: false,
-    });
+    onSearchResults(keywordSearchResult(query, cards));
   };
 
   const handleAiSearch = async (query: string) => {
@@ -65,7 +56,7 @@ const SearchCards = ({ cards, onSearchResults, onClearSearch, hasActiveSearch }:
 
       // isAiPowered reflects what actually ran, so the UI can't claim an AI
       // ranking when the deterministic fallback produced the list.
-      onSearchResults({ cards: rankedCards, aiReasonByName: rmap, reasoning, displayQuery, isAiPowered: usedAi });
+      onSearchResults({ cards: rankedCards, aiReasonByName: rmap, reasoning, displayQuery, isAiPowered: usedAi, query });
       setAiUnavailable(!usedAi);
     } finally {
       setLoading(false);
