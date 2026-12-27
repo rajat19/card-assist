@@ -683,7 +683,7 @@ async function loadOpenCards(unmapped: Map<string, number>): Promise<OpenCard[]>
     await sleep(1000);
     const lounges = await getJson<{ cards: CaLounge[] }>(`${CA_BASE}/lounges.json`);
     const ca = readCardAdvisor(cards, lounges, unmapped);
-    console.log(`   ${cards.cards.length} cards, snapshot ${logSafe(cards.asOf)}`);
+    console.log(`   ${logSafe(cards.cards.length)} cards, snapshot ${logSafe(cards.asOf)}`);
 
     console.log('⬇  india-credit-card-benefits (GitHub)');
     const ghHeaders: Record<string, string> = { accept: 'application/vnd.github+json' };
