@@ -1,0 +1,41 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "03:00"
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    # Skip releases younger than a week: hijacked versions are usually pulled within days.
+    # Version updates only; security fixes still arrive straight away.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope # "chore(deps): …" / "chore(deps-dev): …"
+    groups:
+      # Every security fix in one PR, instead of one PR per transitive package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      dev:
+        dependency-type: development
+        update-types: [minor, patch]
+      prod:
+        dependency-type: production
+        update-types: [minor, patch]
+    # Majors stay one PR each: they are migrations. No global ignore for them,
+    # because some security fixes (zod 3 → 4) are majors.
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
