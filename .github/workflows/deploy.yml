@@ -92,7 +92,7 @@ jobs:
           n=$(grep -c . <<< "$urls" || true)
           echo "sitemap card pages: $n"
           [ "$n" -ge 250 ] || { echo "sitemap has only $n card pages"; exit 1; }
-          for u in $(sed -n '1p;150p;$p' <<< "$urls"); do
+          sed -n '1p;150p;$p' <<< "$urls" | while read -r u; do
             page=$(get "$u")
             title=$(grep -o '<title>[^<]*</title>' <<< "$page" || true)
             echo "$u → $title"

@@ -14,7 +14,8 @@ import fs from 'node:fs';
 import { CARDS_DIR } from './scrape-config.js';
 import { compareCards, formatGuardReport } from '../src/lib/scrapeGuard';
 
-const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
+// Absolute path, not a PATH lookup. /usr/bin/git exists on the Ubuntu runners and on macOS.
+const git = (...args: string[]) => execFileSync('/usr/bin/git', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
 
 const files = git('diff', '--name-only', 'HEAD', '--', CARDS_DIR).split('\n').filter(Boolean);
 const pairs = files.map((file) => {

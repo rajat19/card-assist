@@ -58,7 +58,7 @@ jobs:
 
       # Installs retry: a registry or CDN blip shouldn't cost the whole weekly run.
       - name: Install dependencies
-        run: for i in 1 2 3; do npm ci --ignore-scripts && exit 0; sleep 20; done; exit 1
+        run: for _ in 1 2 3; do npm ci --ignore-scripts && exit 0; sleep 20; done; exit 1
 
       - name: Playwright version
         id: playwright
@@ -73,7 +73,7 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: for i in 1 2 3; do npx playwright install chromium --with-deps && exit 0; sleep 20; done; exit 1
+        run: for _ in 1 2 3; do npx playwright install chromium --with-deps && exit 0; sleep 20; done; exit 1
 
       # The browser is cached, its system libraries are not.
       - name: Install Chromium system dependencies
@@ -103,26 +103,26 @@ jobs:
         env:
           BANK_FILTER: ${{ inputs.bank_filter }}
         run: |
-          ARGS=""
+          args=()
           if [ -n "$BANK_FILTER" ]; then
-            ARGS="--bank=$BANK_FILTER"
+            args+=("--bank=$BANK_FILTER")
           fi
-          npm run discover:cards -- $ARGS
+          npm run discover:cards -- "${args[@]}"
 
       - name: Run scraper
         id: scrape
         run: |
-          ARGS=""
+          args=()
           if [ -n "$BANK_FILTER" ]; then
-            ARGS="$ARGS --bank=$BANK_FILTER"
+            args+=("--bank=$BANK_FILTER")
           fi
           if [ "$PENDING_ONLY" = "true" ]; then
-            ARGS="$ARGS --pending-only"
+            args+=(--pending-only)
           fi
           if [ -n "$LIMIT" ]; then
-            ARGS="$ARGS --limit=$LIMIT"
+            args+=("--limit=$LIMIT")
           fi
-          npx tsx scripts/scrape-cards.ts $ARGS
+          npx tsx scripts/scrape-cards.ts "${args[@]}"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BANK_FILTER: ${{ inputs.bank_filter }}

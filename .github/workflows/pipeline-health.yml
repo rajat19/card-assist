@@ -38,6 +38,7 @@ jobs:
         id: freshness
         continue-on-error: true
         run: |
+          # shellcheck disable=SC2016 # single quotes on purpose: the ${} are JavaScript
           node --input-type=module -e '
             import fs from "node:fs";
             const dir = "src/data/cards";
